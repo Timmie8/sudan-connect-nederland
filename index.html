@@ -304,6 +304,23 @@ Object.assign(translations.nl,{news_intro:"Actuele berichten over Soedan, de Sud
 Object.assign(translations.en,{news_intro:"Live updates about Sudan, the Sudanese community in the Netherlands and humanitarian developments.",refresh_news:"Refresh news",news_loading:"Loading news…",news_sudan:"🇸🇩 News from Sudan",news_diaspora:"🌍 Sudanese diaspora & the Netherlands",news_humanitarian:"🤝 Humanitarian & relief",latest:"Latest stories",news_disclaimer:"News is retrieved from external publishers. Headlines remain in the publisher’s original language; open a story to read the full article at its source.",news_empty:"No stories are available right now.",news_error:"The news feed could not be loaded. Please try again later."});
 Object.assign(translations.ar,{news_intro:"أخبار متجددة عن السودان والجالية السودانية في هولندا والتطورات الإنسانية.",refresh_news:"حدّث الأخبار",news_loading:"جاري تحميل الأخبار…",news_sudan:"🇸🇩 أخبار السودان",news_diaspora:"🌍 الجالية السودانية وهولندا",news_humanitarian:"🤝 العمل الإنساني والإغاثة",latest:"آخر الأخبار",news_disclaimer:"الأخبار من مصادر خارجية. العناوين بتظهر بلغة الناشر الأصلية؛ اضغط على الخبر عشان تقرأ المقال كامل في موقع المصدر.",news_empty:"ما في أخبار متاحة حالياً.",news_error:"ما قدرنا نحمّل الأخبار. جرّب تاني بعد شوية."});
 
+
+// Event submission copy and email template in all three site languages.
+Object.assign(translations.nl,{event_submit_title:"Organiseer je een Sudanese bijeenkomst?",event_submit_text:"Stuur ons de datum, tijd, locatie, beschrijving en eventueel een poster. We beoordelen elke inzending voordat deze op Sudan Connect verschijnt.",event_submit_button:"Meld een evenement aan per e-mail",event_submit_note:"Evenementen worden alleen na goedkeuring geplaatst."});
+Object.assign(translations.en,{event_submit_title:"Are you organising a Sudanese community event?",event_submit_text:"Send us the date, time, location, description and, if available, a poster. We review every submission before publishing it on Sudan Connect.",event_submit_button:"Submit an event by email",event_submit_note:"Events are published only after approval."});
+Object.assign(translations.ar,{event_submit_title:"هل بتنظّم فعالية للجالية السودانية؟",event_submit_text:"أرسل لينا تاريخ الفعالية ووقتها ومكانها ووصف مختصر عنها، ومعاها بوستر أو صورة لو متوفرة. بنراجع كل طلب قبل نشر الفعالية في سودان كونكت.",event_submit_button:"أرسل الفعالية عبر البريد الإلكتروني",event_submit_note:"بننشر الفعاليات بعد المراجعة والموافقة فقط."});
+
+function updateEventEmail(lang){
+  const templates={
+    nl:{subject:"Evenement aanmelden - Sudan Connect",body:"Naam evenement:\nDatum:\nTijd:\nLocatie:\nBeschrijving:\nOrganisator:\nLink of tickets:\n\nIk voeg eventueel een poster of afbeelding toe."},
+    en:{subject:"Submit an event - Sudan Connect",body:"Event name:\nDate:\nTime:\nLocation:\nDescription:\nOrganizer:\nWebsite or ticket link:\n\nI will attach a poster or image if available."},
+    ar:{subject:"إرسال فعالية - سودان كونكت",body:"اسم الفعالية:\nالتاريخ:\nالوقت:\nالمكان:\nوصف الفعالية:\nاسم المنظّم أو الجهة المنظّمة:\nرابط الموقع أو التذاكر:\n\nسأرفق بوستر أو صورة للفعالية إذا كانت متوفرة."}
+  };
+  const t=templates[lang]||templates.nl;
+  const href=`mailto:sudan-connect@proton.me?subject=${encodeURIComponent(t.subject)}&body=${encodeURIComponent(t.body)}`;
+  document.querySelectorAll('#agenda a[href^="mailto:"]').forEach(a=>a.href=href);
+}
+
 function setLanguage(lang){
   const dict = translations[lang] || translations.nl;
   document.documentElement.lang = lang;
@@ -329,9 +346,11 @@ function setLanguage(lang){
     btn.classList.toggle('active', active);
     btn.setAttribute('aria-pressed', active ? 'true' : 'false');
   });
+  updateEventEmail(lang);
   localStorage.setItem('sudanConnectLanguage', lang);
 }
 document.querySelectorAll('.lang-btn').forEach(btn=>btn.addEventListener('click',()=>setLanguage(btn.dataset.lang)));
+setLanguage(localStorage.getItem('sudanConnectLanguage') || 'nl');
 // Live RSS news: feeds are converted to JSON by rss2json so GitHub Pages can display them.
 const NEWS_FEEDS = {
   sudan: 'https://news.google.com/rss/search?q=Sudan+when:7d&hl=en-US&gl=US&ceid=US:en',
