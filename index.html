@@ -137,6 +137,79 @@ html[dir="rtl"] .lang-btn{unicode-bidi:plaintext}
 html[dir="rtl"] .topbar .wrap{direction:rtl}
 @media(max-width:850px){html[dir="rtl"] .menu{margin-right:auto;margin-left:0}html[dir="rtl"] .brand{order:1}html[dir="rtl"] .language-switch{order:3}}
 
+
+/* Final responsive layout overrides: force the same fluid layout on phones and tablets. */
+*,*::before,*::after{box-sizing:border-box}
+html,body{max-width:100%;overflow-x:hidden}
+body{min-width:320px}
+.wrap{width: min(1160px, calc(100% - 32px));margin-left:auto;margin-right:auto}
+.grid,.news-category .grid,.event-list,.tiles,.feature-grid,.newsletter-inner,.footer-grid{min-width:0}
+.card,.tile,.event,.news-card,.feature-copy,.signup,.event-submit-panel{min-width:0;max-width:100%}
+.event-submit-panel{margin-top:22px;padding:22px;border:1px solid #dfe8df;border-radius:16px;background:#fff;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px 22px;align-items:center}
+.event-submit-copy{display:flex;align-items:flex-start;gap:14px;min-width:0}
+.event-submit-icon{font-size:30px;line-height:1.2}
+.event-submit-copy h3{margin:0 0 5px;font-size:18px;line-height:1.3;color:var(--green)}
+.event-submit-copy p{margin:0;color:var(--muted);font-size:14px;overflow-wrap:anywhere}
+.event-submit-button{display:inline-flex;justify-content:center;align-items:center;text-align:center;padding:13px 17px;border-radius:10px;background:var(--gold);color:#1e281f;font-weight:800;line-height:1.35;overflow-wrap:anywhere}
+.event-submit-note{grid-column:1/-1;margin:0;color:var(--muted);font-size:12px}
+@media screen and (max-width:900px){
+  .wrap{width:calc(100% - 32px)}
+  .nav{position:relative;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 10px;padding:10px 0;min-height:0}
+  .brand{flex:1 1 calc(100% - 60px);min-width:0}
+  .menu{display:flex;align-items:center;justify-content:center;order:2;width:44px;height:44px;flex:0 0 44px}
+  .language-switch{order:3;display:flex;flex:1 0 100%;width:100%;margin:0;justify-content:stretch;gap:5px}
+  .lang-btn{flex:1 1 0;min-width:0;white-space:normal;line-height:1.25;font-size:clamp(9px,2.4vw,12px);padding:9px 5px}
+  header .nav nav{display:none;position:absolute;top:100%;left:0;right:0;width:100%;z-index:50;padding:8px 16px;background:#fff;border:1px solid var(--line);border-radius:0 0 12px 12px;box-shadow:0 12px 24px #17211d18;flex-direction:column;align-items:stretch;gap:0}
+  header .nav.open nav{display:flex}
+  header .nav nav a{display:block;width:100%;padding:13px 4px;border-bottom:1px solid #edf0ec;font-size:15px;line-height:1.4}
+  header .nav nav a:last-child{border-bottom:0}
+  .nav-cta{display:none}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .feature-grid,.newsletter-inner{grid-template-columns:minmax(0,1fr)}
+  .footer-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .news-category .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media screen and (max-width:600px){
+  .wrap{width:calc(100% - 28px)}
+  .topbar{font-size:11px;line-height:1.45}
+  .topbar .wrap{justify-content:center;text-align:center}
+  section{padding:44px 0}
+  .hero{padding:48px 0 42px}
+  .hero h1{font-size:clamp(30px,9vw,42px);line-height:1.1;letter-spacing:-.7px;overflow-wrap:anywhere}
+  .hero p{font-size:16px;line-height:1.55}
+  .hero-actions{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+  .hero-actions a{width:100%;min-height:46px;justify-content:center;text-align:center}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin-top:28px}
+  .stat:last-child{grid-column:1/-1}
+  .grid,.news-category .grid,.event-list{grid-template-columns:minmax(0,1fr)}
+  .tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .section-head{display:flex;flex-direction:column;align-items:flex-start;gap:12px}
+  .section-head h2{font-size:clamp(24px,7vw,32px);line-height:1.18}
+  .section-head p{font-size:14px}
+  .feature-grid{gap:20px}
+  .feature-photo{min-height:210px}
+  .feature-copy h2,.newsletter h2{font-size:clamp(25px,7vw,31px);line-height:1.2}
+  .event{align-items:flex-start;gap:11px;padding:13px}
+  .event-submit-panel{grid-template-columns:minmax(0,1fr);padding:17px;gap:13px}
+  .event-submit-copy h3{font-size:17px}
+  .event-submit-copy p{font-size:13px}
+  .event-submit-button{width:100%;min-height:48px}
+  .event-submit-note{grid-column:1}
+  .newsletter-inner{gap:20px}
+  .signup{padding:16px}
+  .signup input,.signup select{font-size:16px;min-height:46px}
+  .footer-grid{grid-template-columns:minmax(0,1fr);gap:20px}
+  .copyright{display:block;line-height:1.6}
+}
+@media screen and (max-width:360px){
+  .wrap{width:calc(100% - 22px)}
+  .brand{font-size:15px}
+  .lang-btn{font-size:9px;padding:8px 3px}
+  .tiles{grid-template-columns:minmax(0,1fr)}
+}
+html[dir="rtl"] .event-submit-copy,html[dir="rtl"] .event-submit-panel{direction:rtl;text-align:right}
+html[dir="rtl"] .event-submit-note{text-align:right}
+
 </style>
 </head>
 <body>
@@ -147,7 +220,7 @@ html[dir="rtl"] .topbar .wrap{direction:rtl}
 <a data-i18n="nav_news" href="#nieuws">Nieuws</a><a data-i18n="nav_community" href="#community">Community</a><a data-i18n="nav_culture" href="#cultuur">Cultuur</a><a data-i18n="nav_events" href="#agenda">Agenda</a><a data-i18n="nav_guide" href="#gids">Praktische gids</a>
 </nav>
 <a class="nav-cta" data-i18n="nav_join" href="#nieuwsbrief">Schrijf je in</a>
-<button aria-label="Menu openen" class="menu" data-i18n-aria="menu_label" onclick="document.getElementById('nav').classList.toggle('open')">☰</button><div aria-label="Choose language" class="language-switch" role="group"><button class="lang-btn active" data-lang="nl" type="button">NEDERLANDS</button><button class="lang-btn" data-lang="en" type="button">ENGLISH</button><button class="lang-btn" data-lang="ar" type="button">العربية</button></div>
+<button aria-label="Menu openen" class="menu" data-i18n-aria="menu_label" aria-expanded="false" onclick="const n=document.getElementById('nav');const opened=n.classList.toggle('open');this.setAttribute('aria-expanded',opened?'true':'false')">☰</button><div aria-label="Choose language" class="language-switch" role="group"><button class="lang-btn active" data-lang="nl" type="button">NEDERLANDS</button><button class="lang-btn" data-lang="en" type="button">ENGLISH</button><button class="lang-btn" data-lang="ar" type="button">العربية</button></div>
 </div></header>
 <main>
 <section class="hero" id="home"><div class="wrap"><div class="hero-content">
@@ -180,12 +253,21 @@ html[dir="rtl"] .topbar .wrap{direction:rtl}
 <a class="tile" href="#contact"><div class="emoji">📸</div><h3 data-i18n="photos">Fot verhalen</h3><p data-i18n="photos_p">Deel mooie momenten uit de community.</p></a>
 </div>
 </div></section>
-<section class="events" id="agenda"><div class="wrap"><div class="section-head"><div><div class="kicker" data-i18n="meetup">Ontmoet elkaar</div><h2 data-i18n="agenda_h">Community agenda</h2><p data-i18n="agenda_p">Culturele bijeenkomsten, netwerkactiviteiten en evenementen voor Sudanese mensen in Nederland.</p></div><a class="link" data-i18n="add_event" href="#contact">Evenement aanmelden →</a></div>
+<section class="events" id="agenda"><div class="wrap"><div class="section-head"><div><div class="kicker" data-i18n="meetup">Ontmoet elkaar</div><h2 data-i18n="agenda_h">Community agenda</h2><p data-i18n="agenda_p">Culturele bijeenkomsten, netwerkactiviteiten en evenementen voor Sudanese mensen in Nederland.</p></div><a class="link" data-i18n="add_event" href="mailto:sudan-connect@proton.me?subject=Evenement%20aanmelden%20-%20Sudan%20Connect">Evenement aanmelden →</a></div>
 <div class="event-list">
 <div class="event"><div class="date"><b>—</b><span data-i18n="date">DATUM</span></div><div><h3 data-i18n="event1">Culturele bijeenkomsten</h3><p data-i18n="event1p">Bekijk binnenkort activiteiten bij jou in de buurt.</p></div></div>
 <div class="event"><div class="date"><b>—</b><span data-i18n="date">DATUM</span></div><div><h3 data-i18n="event2">Netwerk &amp; ondernemerschap</h3><p data-i18n="event2p">Ontmoet ondernemers en professionals uit de community.</p></div></div>
 <div class="event"><div class="date"><b>—</b><span data-i18n="date">DATUM</span></div><div><h3 data-i18n="event3">Muziek, eten &amp; cultuur</h3><p data-i18n="event3p">Vier Sudanese cultuur samen met familie en vrienden.</p></div></div>
 <div class="event"><div class="date"><b>—</b><span data-i18n="date">DATUM</span></div><div><h3 data-i18n="event4">Activiteiten voor jongeren</h3><p data-i18n="event4p">Sport, studie, talent en nieuwe contacten.</p></div></div>
+</div>
+<div class="event-submit-panel">
+  <div class="event-submit-copy">
+    <div class="event-submit-icon" aria-hidden="true">📅</div>
+    <div><h3 data-i18n="event_submit_title">Organiseer je een Sudanese bijeenkomst?</h3>
+    <p data-i18n="event_submit_text">Stuur ons de datum, tijd, locatie, beschrijving en eventueel een poster. We beoordelen elke inzending voordat deze op Sudan Connect verschijnt.</p></div>
+  </div>
+  <a class="event-submit-button" data-i18n="event_submit_button" href="mailto:sudan-connect@proton.me?subject=Evenement%20aanmelden%20-%20Sudan%20Connect&body=Naam%20evenement%3A%0ADatum%3A%0ATijd%3A%0ALocatie%3A%0ABeschrijving%3A%0AOrganisator%3A%0ALink%20of%20tickets%3A">Meld een evenement aan per e-mail</a>
+  <p class="event-submit-note" data-i18n="event_submit_note">Evenementen worden alleen na goedkeuring geplaatst.</p>
 </div>
 </div></section>
 <section id="gids"><div class="wrap"><div class="section-head"><div><div class="kicker" data-i18n="handy">Handige informatie</div><h2 data-i18n="guide_h">Je weg vinden in Nederland</h2><p data-i18n="guide_p">Praktische informatie en betrouwbare verwijzingen voor wonen, werken, leren en meedoen.</p></div></div>
