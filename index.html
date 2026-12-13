@@ -2,17 +2,17 @@
 <html lang="nl">
 <head>
 <meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=5.0" name="viewport"/>
 <meta content="Sudan Connect: nieuws, cultuur, evenementen en praktische informatie voor de Sudanese gemeenschap in Nederland. Nederlands, English and Arabic." name="description"/>
 <title>Sudan Connect Nederland | Samen verbonden</title>
 <style>
 :root{--ink:#17211d;--green:#164b38;--green2:#237653;--gold:#e5a84b;--cream:#f7f5ef;--muted:#66736c;--line:#e6e9e4;--white:#fff}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;width:100%;overflow-x:hidden;-webkit-text-size-adjust:100%;text-size-adjust:100%}
-body{margin:0;font-family:Inter,Arial,sans-serif;color:var(--ink);background:#fff;line-height:1.55;width:100%;min-width:0;overflow-x:hidden}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;font-family:Inter,Arial,sans-serif;color:var(--ink);background:#fff;line-height:1.55;width:100%;min-height:100vh;overflow-x:hidden}
 a{color:inherit;text-decoration:none}
 img,svg,video,iframe{max-width:100%;height:auto}
-.wrap{width:min(1160px, calc(100% - 32px));margin:auto}
+.wrap{width:100%;max-width:1160px;margin-left:auto;margin-right:auto;padding-left:16px;padding-right:16px}
 button,a,input,select{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 
 .topbar{background:var(--green);color:#eaf4ed;font-size:13px;padding:8px 0}
@@ -181,7 +181,7 @@ html[dir="rtl"] .event-submit-fields ul{padding-inline-start:22px;padding-inline
 }
 
 @media (max-width: 600px) {
-  .wrap { width: calc(100% - 24px); }
+  .wrap { padding-left: 12px; padding-right: 12px; }
   section { padding: 48px 0; }
   .hero { padding: 56px 0 44px; }
   .hero h1 { font-size: clamp(28px, 8vw, 38px); line-height: 1.15; letter-spacing: -0.5px; }
@@ -227,7 +227,7 @@ html[dir="rtl"] .event-submit-fields ul{padding-inline-start:22px;padding-inline
 }
 
 @media (max-width: 400px) {
-  .wrap { width: calc(100% - 20px); }
+  .wrap { padding-left: 10px; padding-right: 10px; }
   .brand { font-size: 16px; gap: 8px; }
   .brandmark { width: 34px; height: 34px; font-size: 18px; }
   .lang-btn { font-size: 10px; padding: 8px 2px; }
@@ -341,8 +341,6 @@ Object.assign(translations.nl,{news_intro:"Actuele berichten over Soedan, de Sud
 Object.assign(translations.en,{news_intro:"Live updates about Sudan, the Sudanese community in the Netherlands and humanitarian developments.",refresh_news:"Refresh news",news_loading:"Loading news…",news_sudan:"🇸🇩 News from Sudan",news_diaspora:"🌍 Sudanese diaspora & the Netherlands",news_humanitarian:"🤝 Humanitarian & relief",latest:"Latest stories",news_disclaimer:"News is retrieved from external publishers. Headlines remain in the publisher’s original language; open a story to read the full article at its source.",news_empty:"No stories are available right now.",news_error:"The news feed could not be loaded. Please try again later."});
 Object.assign(translations.ar,{news_intro:"أخبار متجددة عن السودان والجالية السودانية في هولندا والتطورات الإنسانية.",refresh_news:"حدّث الأخبار",news_loading:"جاري تحميل الأخبار…",news_sudan:"🇸🇩 أخبار السودان",news_diaspora:"🌍 الجالية السودانية وهولندا",news_humanitarian:"🤝 العمل الإنساني والإغاثة",latest:"آخر الأخبار",news_disclaimer:"الأخبار من مصادر خارجية. العناوين بتظهر بلغة الناشر الأصلية؛ اضغط على الخبر عشان تقرأ المقال كامل في موقع المصدر.",news_empty:"ما في أخبار متاحة حالياً.",news_error:"ما قدرنا نحمّل الأخبار. جرّب تاني بعد شوية."});
 
-
-// Event submission copy and email template in all three site languages.
 Object.assign(translations.nl,{event_submit_title:"Organiseer je een Sudanese bijeenkomst?",event_submit_text:"Stuur ons de datum, tijd, locatie, beschrijving en eventueel een poster. We beoordelen elke inzending voordat deze op Sudan Connect verschijnt.",event_submit_button:"Meld een evenement aan per e-mail",event_submit_note:"Evenementen worden alleen na goedkeuring geplaatst."});
 Object.assign(translations.en,{event_submit_title:"Are you organising a Sudanese community event?",event_submit_text:"Send us the date, time, location, description and, if available, a poster. We review every submission before publishing it on Sudan Connect.",event_submit_button:"Submit an event by email",event_submit_note:"Events are published only after approval."});
 Object.assign(translations.ar,{event_submit_title:"هل بتنظّم فعالية للجالية السودانية؟",event_submit_text:"أرسل لينا تاريخ الفعالية ووقتها ومكانها ووصف مختصر عنها، ومعاها بوستر أو صورة لو متوفرة. بنراجع كل طلب قبل نشر الفعالية في سودان كونكت.",event_submit_button:"أرسل الفعالية عبر البريد الإلكتروني",event_submit_note:"بننشر الفعاليات بعد المراجعة والموافقة فقط."});
@@ -388,11 +386,20 @@ function setLanguage(lang){
     btn.setAttribute('aria-pressed', active ? 'true' : 'false');
   });
   updateEventEmail(lang);
-  localStorage.setItem('sudanConnectLanguage', lang);
+  try { localStorage.setItem('sudanConnectLanguage', lang); } catch(e) {}
 }
+
 document.querySelectorAll('.lang-btn').forEach(btn=>btn.addEventListener('click',()=>setLanguage(btn.dataset.lang)));
-setLanguage(localStorage.getItem('sudanConnectLanguage') || 'nl');
-// Live RSS news: feeds are converted to JSON by rss2json so GitHub Pages can display them.
+
+// Veilige localStorage toegang om crashes in privémodus te voorkomen
+let savedLang = 'nl';
+try {
+  savedLang = localStorage.getItem('sudanConnectLanguage') || 'nl';
+} catch (e) {
+  savedLang = 'nl';
+}
+setLanguage(savedLang);
+
 const NEWS_FEEDS = {
   sudan: 'https://news.google.com/rss/search?q=Sudan+when:7d&hl=en-US&gl=US&ceid=US:en',
   diaspora: 'https://news.google.com/rss/search?q=(Sudanese+OR+Sudan)+AND+(Netherlands+OR+Dutch+OR+diaspora)&hl=en&gl=NL&ceid=NL:en',
@@ -427,7 +434,6 @@ async function fetchWithTimeout(url,ms=12000){
   try{return await fetch(url,{signal:controller.signal,cache:'no-store'});}finally{clearTimeout(timer);}
 }
 async function fetchNewsFeed(feedUrl){
-  // Try RSS-to-JSON first; if unavailable or rate-limited, parse the original RSS via public proxies.
   const encoded=encodeURIComponent(feedUrl);
   try{
     const response=await fetchWithTimeout('https://api.rss2json.com/v1/api.json?rss_url='+encoded);
@@ -469,10 +475,6 @@ async function loadAllNews(manual=false){
 loadAllNews();
 setInterval(()=>loadAllNews(),20*60*1000);
 
-// Newsletter form uses FormSubmit's standard HTML POST (no AJAX),
-// so the browser follows the provider's response instead of waiting indefinitely.
-
 document.querySelectorAll('nav a').forEach(a=>a.addEventListener('click',()=>document.getElementById('nav').classList.remove('open')));
-setLanguage(localStorage.getItem('sudanConnectLanguage') || 'nl');
 </script>
 </body></html>
