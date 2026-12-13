@@ -521,6 +521,16 @@ section{padding:68px 0}
   background:#fff;
 }
 .signup .btn{width:100%;font-size:15px;min-height:48px}
+.signup .btn:disabled{opacity:.65;cursor:wait}
+.form-status{
+  display:none;
+  margin:12px 0 0;
+  padding:10px 12px;
+  border-radius:8px;
+  font-size:13px;
+  font-weight:700;
+  line-height:1.45;
+}
 .fine{font-size:11px;color:#6b766e;margin-top:10px}
 
 /* Footer */
@@ -897,8 +907,11 @@ html[dir="rtl"] .lang-btn{unicode-bidi:plaintext}
         <h2 data-i18n="newsletter_h">Goed nieuws wil je niet missen.</h2>
         <p data-i18n="newsletter_p">Schrijf je gratis in voor de Sudan Connect nieuwsbrief. Ontvang communitynieuws, evenementen, praktische tips en bijzondere verhalen rechtstreeks in je inbox.</p>
       </div>
-      <form class="signup" id="signupForm" action="https://formsubmit.co/sudan-connect@proton.me" method="POST">
+      <form class="signup" id="signupForm" action="https://formsubmit.co/ajax/sudan-connect@proton.me" method="POST">
         <input type="hidden" name="_subject" value="Nieuwe inschrijving Sudan Connect"/>
+        <input type="hidden" name="_captcha" value="false"/>
+        <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off"/>
+
         <label for="nameInput" data-i18n="form_name">Naam</label>
         <input id="nameInput" name="name" type="text" data-i18n-placeholder="form_name_ph" placeholder="Jouw naam" required/>
 
@@ -912,7 +925,8 @@ html[dir="rtl"] .lang-btn{unicode-bidi:plaintext}
           <option value="gids" data-i18n="opt_guide">Praktische informatie &amp; werk</option>
         </select>
 
-        <button class="btn" type="submit" data-i18n="form_submit">Inschrijven voor nieuwsbrief</button>
+        <button class="btn" id="submitBtn" type="submit" data-i18n="form_submit">Inschrijven voor nieuwsbrief</button>
+        <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
         <div class="fine" data-i18n="form_fine">Je kunt je op elk moment weer uitschrijven.</div>
       </form>
     </div>
@@ -1355,6 +1369,64 @@ const savedLang = (() => {
   try { return localStorage.getItem("sc_lang"); } catch (e) { return null; }
 })();
 setLanguage(savedLang || "nl");
+
+// Nieuwsbrief AJAX-verzending naar FormSubmit
+const signupForm = document.getElementById("signupForm");
+const formStatus = document.getElementById("formStatus");
+const submitBtn = document.getElementById("submitBtn");
+
+const statusMessages = {
+  nl: {
+    sending: "Bezig met verzenden…",
+    success: "Bedankt! Je inschrijving is verzonden.",
+    error: "Verzenden mislukt. Controleer of de pagina online staat (http/https) of mail naar sudan-connect@proton.me."
+  },
+  en: {
+    sending: "Sending…",
+    success: "Thank you! Your subscription has been sent.",
+    error: "Submission failed. Please make sure the page is hosted online (http/https) or email sudan-connect@proton.me."
+  },
+  ar: {
+    sending: "جارٍ الإرسال…",
+    success: "شكراً لك! تم إرسال اشتراكك بنجاح.",
+    error: "تعذر الإرسال. تأكد من فتح الموقع عبر رابط إنترنت أو راسلنا عبر sudan-connect@proton.me."
+  }
+};
+
+signupForm.addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const lang = document.documentElement.lang || "nl";
+  const msg = statusMessages[lang] || statusMessages.nl;
+
+  submitBtn.disabled = true;
+  formStatus.style.display = "block";
+  formStatus.style.background = "#edf4ee";
+  formStatus.style.color = "#164b38";
+  formStatus.textContent = msg.sending;
+
+  try {
+    const response = await fetch("https://formsubmit.co/ajax/sudan-connect@proton.me", {
+      method: "POST",
+      headers: { "Accept": "application/json" },
+      body: new FormData(signupForm)
+    });
+
+    if (response.ok) {
+      formStatus.style.background = "#edf4ee";
+      formStatus.style.color = "#164b38";
+      formStatus.textContent = msg.success;
+      signupForm.reset();
+    } else {
+      throw new Error("Server error");
+    }
+  } catch (err) {
+    formStatus.style.background = "#fef3f2";
+    formStatus.style.color = "#b42318";
+    formStatus.textContent = msg.error;
+  } finally {
+    submitBtn.disabled = false;
+  }
+});
 </script>
 
 </body>
