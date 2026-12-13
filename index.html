@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="nl">
+<html lang="nl" dir="ltr">
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
@@ -549,7 +549,7 @@ footer{
   flex-wrap:wrap;
 }
 
-/* RTL (Arabisch) ondersteuning via logische CSS-eigenschappen */
+/* RTL (Arabisch) ondersteuning */
 html[dir="rtl"] body{font-family:Tahoma,Arial,sans-serif}
 html[dir="rtl"] .lang-btn{unicode-bidi:plaintext}
 
@@ -753,7 +753,7 @@ html[dir="rtl"] .lang-btn{unicode-bidi:plaintext}
           <h2 data-i18n="news_title">Nieuws &amp; verhalen</h2>
           <p data-i18n="news_intro">Actuele berichten over Soedan, de Sudanese gemeenschap in Nederland en humanitaire ontwikkelingen.</p>
         </div>
-        <button class="news-refresh" id="refreshNews" type="button" onclick="loadAllNews(true)">
+        <button class="news-refresh" id="refreshNews" type="button">
           <span aria-hidden="true">↻</span> <span data-i18n="refresh_news">Ververs nieuws</span>
         </button>
       </div>
@@ -900,16 +900,16 @@ html[dir="rtl"] .lang-btn{unicode-bidi:plaintext}
       <form class="signup" id="signupForm" action="https://formsubmit.co/sudan-connect@proton.me" method="POST">
         <input type="hidden" name="_subject" value="Nieuwe inschrijving Sudan Connect"/>
         <label for="nameInput" data-i18n="form_name">Naam</label>
-        <input id="nameInput" name="name" type="text" placeholder="Jouw naam" required/>
+        <input id="nameInput" name="name" type="text" data-i18n-placeholder="form_name_ph" placeholder="Jouw naam" required/>
 
         <label for="emailInput" data-i18n="form_email">E-mailadres</label>
-        <input id="emailInput" name="email" type="email" placeholder="naam@voorbeeld.nl" required/>
+        <input id="emailInput" name="email" type="email" data-i18n-placeholder="form_email_ph" placeholder="naam@voorbeeld.nl" required/>
 
         <label for="interestSelect" data-i18n="form_interest">Waar ben je het meest in geïnteresseerd?</label>
         <select id="interestSelect" name="interest">
-          <option value="alles">Alles (nieuws, cultuur &amp; agenda)</option>
-          <option value="agenda">Evenementen &amp; ontmoetingen</option>
-          <option value="gids">Praktische informatie &amp; werk</option>
+          <option value="alles" data-i18n="opt_all">Alles (nieuws, cultuur &amp; agenda)</option>
+          <option value="agenda" data-i18n="opt_events">Evenementen &amp; ontmoetingen</option>
+          <option value="gids" data-i18n="opt_guide">Praktische informatie &amp; werk</option>
         </select>
 
         <button class="btn" type="submit" data-i18n="form_submit">Inschrijven voor nieuwsbrief</button>
@@ -923,62 +923,438 @@ html[dir="rtl"] .lang-btn{unicode-bidi:plaintext}
   <div class="wrap">
     <div class="footer-grid">
       <div>
-        <h4>SUDAN CONNECT NEDERLAND</h4>
-        <p>Samen verbonden in Nederland: nieuws, cultuur, ontmoetingen en praktische informatie voor de Sudanese gemeenschap.</p>
+        <h4 data-i18n="footer_title">SUDAN CONNECT NEDERLAND</h4>
+        <p data-i18n="footer_desc">Samen verbonden in Nederland: nieuws, cultuur, ontmoetingen en praktische informatie voor de Sudanese gemeenschap.</p>
       </div>
       <div>
-        <h4>Navigatie</h4>
+        <h4 data-i18n="footer_nav">Navigatie</h4>
         <div class="footer-links">
-          <a href="#nieuws">Nieuws</a>
-          <a href="#community">Community</a>
-          <a href="#cultuur">Cultuur</a>
-          <a href="#agenda">Agenda</a>
-          <a href="#gids">Praktische gids</a>
+          <a data-i18n="nav_news" href="#nieuws">Nieuws</a>
+          <a data-i18n="nav_community" href="#community">Community</a>
+          <a data-i18n="nav_culture" href="#cultuur">Cultuur</a>
+          <a data-i18n="nav_events" href="#agenda">Agenda</a>
+          <a data-i18n="nav_guide" href="#gids">Praktische gids</a>
         </div>
       </div>
       <div>
-        <h4>Contact</h4>
+        <h4 data-i18n="footer_contact">Contact</h4>
         <div class="footer-links">
           <a href="mailto:sudan-connect@proton.me">sudan-connect@proton.me</a>
-          <a href="#agenda">Evenement aanmelden</a>
+          <a data-i18n="add_event_plain" href="#agenda">Evenement aanmelden</a>
         </div>
       </div>
     </div>
     <div class="copyright">
-      <span>© 2026 Sudan Connect Nederland</span>
+      <span data-i18n="copyright">© 2026 Sudan Connect Nederland</span>
       <span>Nederlands • English • العربية</span>
     </div>
   </div>
 </footer>
 
 <script>
+const translations = {
+  nl: {
+    page_title: "Sudan Connect Nederland | Samen verbonden",
+    top: "🇸🇩 Een plek voor de Sudanese gemeenschap in Nederland",
+    topright: "Nieuws • Cultuur • Mensen • Kansen",
+    brand_sub: "NEDERLAND",
+    nav_news: "Nieuws",
+    nav_community: "Community",
+    nav_culture: "Cultuur",
+    nav_events: "Agenda",
+    nav_guide: "Praktische gids",
+    nav_join: "Schrijf je in",
+    menu_label: "Menu openen",
+    eyebrow: "Samen verbonden • Nederland",
+    hero: 'Onze gemeenschap.<br/>Onze verhalen.<br/><span style="color:var(--gold)">Onze toekomst.</span>',
+    intro: "Welkom bij Sudan Connect Nederland: hét online ontmoetingspunt voor Sudanese mensen, families en iedereen die zich verbonden voelt met Soedan.",
+    hero_btn1: "Ontdek de community",
+    hero_btn2: "Ontvang de nieuwsbrief",
+    stat1: "Nieuws",
+    stat1b: "Uit Nederland en Soedan",
+    stat2: "Community",
+    stat2b: "Verhalen en verbinding",
+    stat3: "Kansen",
+    stat3b: "Werk, wonen en ondernemen",
+    stay: "Blijf op de hoogte",
+    news_title: "Nieuws & verhalen",
+    news_intro: "Actuele berichten over Soedan, de Sudanese gemeenschap in Nederland en humanitaire ontwikkelingen.",
+    refresh_news: "Ververs nieuws",
+    news_loading: "Nieuws wordt opgehaald…",
+    news_sudan: "🇸🇩 Nieuws uit Soedan",
+    news_diaspora: "🌍 Sudanese diaspora & Nederland",
+    news_humanitarian: "🤝 Humanitair & hulpverlening",
+    latest: "Laatste berichten",
+    news_disclaimer: "Nieuws wordt opgehaald uit externe nieuwsbronnen. De koppen blijven in de oorspronkelijke taal van de uitgever; klik op een bericht om het volledige artikel bij de bron te lezen.",
+    stronger: "Samen staan we sterker",
+    feature_h: "Een gemeenschap die elkaar vindt en verder helpt.",
+    feature_p: "Of je nu al jaren in Nederland woont, hier studeert, net bent aangekomen of Sudanese roots hebt: Sudan Connect brengt mensen en initiatieven bij elkaar.",
+    local: "Lokale organisaties",
+    meet: "Ontmoetingen & events",
+    business: "Ondernemers & winkels",
+    jobs: "Vacatures & kansen",
+    share: "Deel een initiatief",
+    roots: "Trots op onze roots",
+    culture_h: "Cultuur, smaak & inspiratie",
+    culture_p: "Ontdek de rijke cultuur van Soedan en houd tradities levend, ook hier in Nederland.",
+    kitchen: "Sudanese keuken",
+    kitchen_p: "Recepten, restaurants en foodtips.",
+    music: "Muziek & artiesten",
+    music_p: "Nieuwe muziek en culturele verhalen.",
+    traditions: "Tradities & feesten",
+    traditions_p: "Vieringen, gebruiken en bijzondere dagen.",
+    photos: "Fotoverhalen",
+    photos_p: "Deel mooie momenten uit de community.",
+    meetup: "Ontmoet elkaar",
+    agenda_h: "Community agenda",
+    agenda_p: "Culturele bijeenkomsten, netwerkactiviteiten en evenementen voor Sudanese mensen in Nederland.",
+    add_event: "Evenement aanmelden →",
+    add_event_plain: "Evenement aanmelden",
+    date: "DATUM",
+    event1: "Culturele bijeenkomsten",
+    event1p: "Bekijk binnenkort activiteiten bij jou in de buurt.",
+    event2: "Netwerk & ondernemerschap",
+    event2p: "Ontmoet ondernemers en professionals uit de community.",
+    event3: "Muziek, eten & cultuur",
+    event3p: "Vier Sudanese cultuur samen met familie en vrienden.",
+    event4: "Activiteiten voor jongeren",
+    event4p: "Sport, studie, talent en nieuwe contacten.",
+    event_submit_title: "Organiseer je een Sudanese bijeenkomst?",
+    event_submit_text: "Stuur ons de datum, tijd, locatie, beschrijving en eventueel een poster. We beoordelen elke inzending voordat deze op Sudan Connect verschijnt.",
+    event_fields_intro: "Vermeld in je e-mail de volgende gegevens:",
+    event_field_name: "Naam evenement",
+    event_field_date: "Datum",
+    event_field_time: "Tijd",
+    event_field_location: "Locatie",
+    event_field_description: "Beschrijving",
+    event_field_organizer: "Organisator",
+    event_field_link: "Website- of ticketlink",
+    event_submit_button: "Meld een evenement aan per e-mail",
+    event_submit_note: "Evenementen worden alleen na goedkeuring geplaatst.",
+    handy: "Handige informatie",
+    guide_h: "Je weg vinden in Nederland",
+    guide_p: "Praktische informatie en betrouwbare verwijzingen voor wonen, werken, leren en meedoen.",
+    living: "Wonen & regelen",
+    living_h: "Gemeente, DigiD en administratie",
+    living_p: "Lees waar je officiële informatie vindt over inschrijven, DigiD en overheidszaken.",
+    digid: "Naar DigiD →",
+    work: "Werk & opleiding",
+    work_h: "Werk zoeken en jezelf ontwikkelen",
+    work_p: "Vind informatie over vacatures, opleidingen en ondersteuning bij het vinden van werk.",
+    worklink: "Naar Werk.nl →",
+    language: "Taal & meedoen",
+    language_h: "Nederlands leren en oefenen",
+    language_p: "Ontdek mogelijkheden om Nederlands te leren en actief mee te doen.",
+    practice: "Naar Oefenen.nl →",
+    connected: "Blijf verbonden",
+    newsletter_h: "Goed nieuws wil je niet missen.",
+    newsletter_p: "Schrijf je gratis in voor de Sudan Connect nieuwsbrief. Ontvang communitynieuws, evenementen, praktische tips en bijzondere verhalen rechtstreeks in je inbox.",
+    form_name: "Naam",
+    form_name_ph: "Jouw naam",
+    form_email: "E-mailadres",
+    form_email_ph: "naam@voorbeeld.nl",
+    form_interest: "Waar ben je het meest in geïnteresseerd?",
+    opt_all: "Alles (nieuws, cultuur & agenda)",
+    opt_events: "Evenementen & ontmoetingen",
+    opt_guide: "Praktische informatie & werk",
+    form_submit: "Inschrijven voor nieuwsbrief",
+    form_fine: "Je kunt je op elk moment weer uitschrijven.",
+    footer_title: "SUDAN CONNECT NEDERLAND",
+    footer_desc: "Samen verbonden in Nederland: nieuws, cultuur, ontmoetingen en praktische informatie voor de Sudanese gemeenschap.",
+    footer_nav: "Navigatie",
+    footer_contact: "Contact",
+    copyright: "© 2026 Sudan Connect Nederland"
+  },
+
+  en: {
+    page_title: "Sudan Connect Netherlands | Connected Together",
+    top: "🇸🇩 A home for the Sudanese community in the Netherlands",
+    topright: "News • Culture • People • Opportunities",
+    brand_sub: "NETHERLANDS",
+    nav_news: "News",
+    nav_community: "Community",
+    nav_culture: "Culture",
+    nav_events: "Events",
+    nav_guide: "Practical Guide",
+    nav_join: "Subscribe",
+    menu_label: "Open menu",
+    eyebrow: "Connected Together • Netherlands",
+    hero: 'Our community.<br/>Our stories.<br/><span style="color:var(--gold)">Our future.</span>',
+    intro: "Welcome to Sudan Connect Netherlands: the online meeting place for Sudanese people, families, and everyone who feels connected to Sudan.",
+    hero_btn1: "Explore the community",
+    hero_btn2: "Get the newsletter",
+    stat1: "News",
+    stat1b: "From the Netherlands & Sudan",
+    stat2: "Community",
+    stat2b: "Stories and connection",
+    stat3: "Opportunities",
+    stat3b: "Work, housing & business",
+    stay: "Stay informed",
+    news_title: "News & stories",
+    news_intro: "Latest updates about Sudan, the Sudanese community in the Netherlands, and humanitarian developments.",
+    refresh_news: "Refresh news",
+    news_loading: "Loading news…",
+    news_sudan: "🇸🇩 News from Sudan",
+    news_diaspora: "🌍 Sudanese diaspora & Netherlands",
+    news_humanitarian: "🤝 Humanitarian & relief",
+    latest: "Latest updates",
+    news_disclaimer: "News is aggregated from external sources. Headlines remain in the publisher's original language; click an item to read the full article at the source.",
+    stronger: "Stronger together",
+    feature_h: "A community that connects and supports one another.",
+    feature_p: "Whether you have lived in the Netherlands for years, study here, recently arrived, or have Sudanese roots: Sudan Connect brings people and initiatives together.",
+    local: "Local organizations",
+    meet: "Meetups & events",
+    business: "Entrepreneurs & shops",
+    jobs: "Jobs & opportunities",
+    share: "Share an initiative",
+    roots: "Proud of our roots",
+    culture_h: "Culture, taste & inspiration",
+    culture_p: "Discover the rich culture of Sudan and keep traditions alive right here in the Netherlands.",
+    kitchen: "Sudanese cuisine",
+    kitchen_p: "Recipes, restaurants, and food tips.",
+    music: "Music & artists",
+    music_p: "New music and cultural stories.",
+    traditions: "Traditions & celebrations",
+    traditions_p: "Festivals, customs, and special occasions.",
+    photos: "Photo stories",
+    photos_p: "Share memorable moments from the community.",
+    meetup: "Meet each other",
+    agenda_h: "Community calendar",
+    agenda_p: "Cultural gatherings, networking activities, and events for Sudanese people in the Netherlands.",
+    add_event: "Submit an event →",
+    add_event_plain: "Submit an event",
+    date: "DATE",
+    event1: "Cultural gatherings",
+    event1p: "Discover upcoming activities in your area soon.",
+    event2: "Networking & entrepreneurship",
+    event2p: "Meet entrepreneurs and professionals from the community.",
+    event3: "Music, food & culture",
+    event3p: "Celebrate Sudanese culture with family and friends.",
+    event4: "Youth activities",
+    event4p: "Sports, study, talent, and new connections.",
+    event_submit_title: "Organizing a Sudanese gathering?",
+    event_submit_text: "Send us the date, time, location, description, and optionally a poster. We review every submission before publishing it on Sudan Connect.",
+    event_fields_intro: "Please include the following details in your email:",
+    event_field_name: "Event name",
+    event_field_date: "Date",
+    event_field_time: "Time",
+    event_field_location: "Location",
+    event_field_description: "Description",
+    event_field_organizer: "Organizer",
+    event_field_link: "Website or ticket link",
+    event_submit_button: "Submit an event by email",
+    event_submit_note: "Events are published only after review and approval.",
+    handy: "Useful information",
+    guide_h: "Finding your way in the Netherlands",
+    guide_p: "Practical information and reliable links for housing, work, learning, and participation.",
+    living: "Housing & registration",
+    living_h: "Municipality, DigiD & administration",
+    living_p: "Find official information about registration, DigiD, and government services.",
+    digid: "Go to DigiD →",
+    work: "Work & education",
+    work_h: "Finding work and developing skills",
+    work_p: "Explore job vacancies, courses, and support in finding employment.",
+    worklink: "Go to Werk.nl →",
+    language: "Language & integration",
+    language_h: "Learn and practice Dutch",
+    language_p: "Discover opportunities to learn Dutch and actively participate.",
+    practice: "Go to Oefenen.nl →",
+    connected: "Stay connected",
+    newsletter_h: "Don't miss out on good news.",
+    newsletter_p: "Subscribe to the Sudan Connect newsletter for free. Receive community news, events, practical tips, and inspiring stories straight in your inbox.",
+    form_name: "Name",
+    form_name_ph: "Your name",
+    form_email: "Email address",
+    form_email_ph: "name@example.com",
+    form_interest: "What are you most interested in?",
+    opt_all: "Everything (news, culture & events)",
+    opt_events: "Events & meetups",
+    opt_guide: "Practical guide & jobs",
+    form_submit: "Subscribe to newsletter",
+    form_fine: "You can unsubscribe at any time.",
+    footer_title: "SUDAN CONNECT NETHERLANDS",
+    footer_desc: "Connected together in the Netherlands: news, culture, gatherings, and practical information for the Sudanese community.",
+    footer_nav: "Navigation",
+    footer_contact: "Contact",
+    copyright: "© 2026 Sudan Connect Netherlands"
+  },
+
+  ar: {
+    page_title: "سودان كونكت هولندا | معاً متواصلون",
+    top: "🇸🇩 مساحة تجمع الجالية السودانية في هولندا",
+    topright: "أخبار • ثقافة • مجتمع • فرص",
+    brand_sub: "هولندا",
+    nav_news: "الأخبار",
+    nav_community: "المجتمع",
+    nav_culture: "الثقافة",
+    nav_events: "الفعاليات",
+    nav_guide: "الدليل العملي",
+    nav_join: "اشترك الآن",
+    menu_label: "فتح القائمة",
+    eyebrow: "معاً متواصلون • هولندا",
+    hero: 'مجتمعنا.<br/>قصصنا.<br/><span style="color:var(--gold)">مستقبلنا.</span>',
+    intro: "مرحباً بكم في سودان كونكت هولندا: نقطة الالتقاء الرقمية للسودانيين والعائلات وكل من يشعر بالارتباط بالسودان.",
+    hero_btn1: "استكشف المجتمع",
+    hero_btn2: "اشترك في النشرة البريدية",
+    stat1: "أخبار",
+    stat1b: "من هولندا والسودان",
+    stat2: "مجتمع",
+    stat2b: "قصص وتواصل",
+    stat3: "فرص",
+    stat3b: "العمل والسكن وريادة الأعمال",
+    stay: "ابقَ على اطلاع",
+    news_title: "الأخبار والقصص",
+    news_intro: "آخر المستجدات حول السودان، والجالية السودانية في هولندا، والتطورات الإنسانية.",
+    refresh_news: "تحديث الأخبار",
+    news_loading: "جارٍ تحميل الأخبار…",
+    news_sudan: "🇸🇩 أخبار السودان",
+    news_diaspora: "🌍 الجالية السودانية وهولندا",
+    news_humanitarian: "🤝 الشؤون الإنسانية والإغاثة",
+    latest: "أحدث الأخبار",
+    news_disclaimer: "يتم جلب الأخبار من مصادر خارجية. تبقى العناوين بلغة الناشر الأصلية؛ انقر على الخبر لقراءة المقال كاملاً في المصدر.",
+    stronger: "معاً نحن أقوى",
+    feature_h: "مجتمع يلتقي ويدعم بعضه البعض.",
+    feature_p: "سواء كنت تعيش في هولندا منذ سنوات، أو تدرس هنا، أو وصلت حديثاً، أو لديك جذور سودانية: سودان كونكت يجمع الناس والمبادرات معاً.",
+    local: "منظمات محلية",
+    meet: "لقاءات وفعاليات",
+    business: "رواد أعمال ومتاجر",
+    jobs: "وظائف وفرص",
+    share: "شارك مبادرة",
+    roots: "فخورون بجذورنا",
+    culture_h: "الثقافة والمذاق والإلهام",
+    culture_p: "اكتشف ثقافة السودان الغنية وحافظ على التقاليد حية هنا في هولندا.",
+    kitchen: "المطبخ السوداني",
+    kitchen_p: "وصفات ومطاعم ونصائح للأكل.",
+    music: "الموسيقى والفنانون",
+    music_p: "موسيقى جديدة وقصص ثقافية.",
+    traditions: "التقاليد والأعياد",
+    traditions_p: "الاحتفالات والعادات والمناسبات الخاصة.",
+    photos: "قصص مصورة",
+    photos_p: "شارك أجمل اللحظات من المجتمع.",
+    meetup: "نلتقي معاً",
+    agenda_h: "أجندة المجتمع",
+    agenda_p: "لقاءات ثقافية وأنشطة تواصل وفعاليات للسودانيين في هولندا.",
+    add_event: "أضف فعالية ←",
+    add_event_plain: "أضف فعالية",
+    date: "التاريخ",
+    event1: "لقاءات ثقافية",
+    event1p: "تعرّف قريباً على الأنشطة القريبة من منطقتك.",
+    event2: "التواصل وريادة الأعمال",
+    event2p: "التقِ برواد الأعمال والمهنيين من أبناء الجالية.",
+    event3: "موسيقى وطعام وثقافة",
+    event3p: "احتفل بالثقافة السودانية مع العائلة والأصدقاء.",
+    event4: "أنشطة للشباب",
+    event4p: "الرياضة والدراسة والمواهب وتكوين صداقات جديدة.",
+    event_submit_title: "هل تنظّم فعالية أو لقاءً سودانياً؟",
+    event_submit_text: "أرسل لنا التاريخ والوقت والمكان والوصف وملصق الفعالية إن وُجد. نقوم بمراجعة كل طلب قبل نشره على سودان كونكت.",
+    event_fields_intro: "يرجى ذكر المعلومات التالية في رسالتك:",
+    event_field_name: "اسم الفعالية",
+    event_field_date: "التاريخ",
+    event_field_time: "الوقت",
+    event_field_location: "المكان",
+    event_field_description: "الوصف",
+    event_field_organizer: "الجهة المنظمة",
+    event_field_link: "رابط الموقع أو التذاكر",
+    event_submit_button: "أرسل تفاصيل الفعالية عبر البريد الإلكتروني",
+    event_submit_note: "تُنشر الفعاليات بعد المراجعة والموافقة فقط.",
+    handy: "معلومات مفيدة",
+    guide_h: "طريقك في هولندا",
+    guide_p: "معلومات عملية وروابط موثوقة للسكن والعمل والتعلم والمشاركة.",
+    living: "السكن والمعاملات",
+    living_h: "البلدية و DigiD والإجراءات الرسمية",
+    living_p: "اعرف أين تجد المعلومات الرسمية حول التسجيل و DigiD والمعاملات الحكومية.",
+    digid: "الذهاب إلى DigiD ←",
+    work: "العمل والدراسة",
+    work_h: "البحث عن عمل وتطوير المهارات",
+    work_p: "اعثر على معلومات حول الوظائف والدورات التدريبية والدعم المهني.",
+    worklink: "الذهاب إلى Werk.nl ←",
+    language: "اللغة والاندماج",
+    language_h: "تعلم اللغة الهولندية وممارستها",
+    language_p: "اكتشف فرص تعلم اللغة الهولندية والمشاركة الفعالة في المجتمع.",
+    practice: "الذهاب إلى Oefenen.nl ←",
+    connected: "ابقَ على تواصل",
+    newsletter_h: "لا تفوّت الأخبار السارة.",
+    newsletter_p: "اشترك مجاناً في نشرة سودان كونكت البريدية. احصل على أخبار الجالية والفعاليات والنصائح العملية مباشرة في بريدك.",
+    form_name: "الاسم",
+    form_name_ph: "اسمك الكامل",
+    form_email: "البريد الإلكتروني",
+    form_email_ph: "name@example.com",
+    form_interest: "ما أكثر ما يهمك؟",
+    opt_all: "الكل (الأخبار والثقافة والفعاليات)",
+    opt_events: "الفعاليات واللقاءات",
+    opt_guide: "الدليل العملي والوظائف",
+    form_submit: "اشترك في النشرة البريدية",
+    form_fine: "يمكنك إلغاء الاشتراك في أي وقت.",
+    footer_title: "سودان كونكت هولندا",
+    footer_desc: "معاً متواصلون في هولندا: أخبار وثقافة ولقاءات ومعلومات عملية للجالية السودانية.",
+    footer_nav: "التنقل",
+    footer_contact: "تواصل معنا",
+    copyright: "© 2026 سودان كونكت هولندا"
+  }
+};
+
+function setLanguage(lang) {
+  const dict = translations[lang] || translations.nl;
+  document.documentElement.lang = lang;
+  document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+  document.title = dict.page_title;
+
+  document.querySelectorAll("[data-i18n]").forEach(el => {
+    const key = el.getAttribute("data-i18n");
+    if (!dict[key]) return;
+    if (el.getAttribute("data-i18n-html") === "1") {
+      el.innerHTML = dict[key];
+    } else {
+      el.textContent = dict[key];
+    }
+  });
+
+  document.querySelectorAll("[data-i18n-placeholder]").forEach(el => {
+    const key = el.getAttribute("data-i18n-placeholder");
+    if (dict[key]) el.setAttribute("placeholder", dict[key]);
+  });
+
+  document.querySelectorAll("[data-i18n-aria]").forEach(el => {
+    const key = el.getAttribute("data-i18n-aria");
+    if (dict[key]) el.setAttribute("aria-label", dict[key]);
+  });
+
+  document.querySelectorAll(".lang-btn").forEach(btn => {
+    btn.classList.toggle("active", btn.dataset.lang === lang);
+  });
+
+  try {
+    localStorage.setItem("sc_lang", lang);
+  } catch (e) {}
+}
+
 // Mobiel menu openen/sluiten + automatisch sluiten bij klik op link
-const nav = document.getElementById('nav');
-const menuBtn = document.getElementById('menuBtn');
-const mobileMenu = document.getElementById('mobileMenu');
+const nav = document.getElementById("nav");
+const menuBtn = document.getElementById("menuBtn");
+const mobileMenu = document.getElementById("mobileMenu");
 
-menuBtn.addEventListener('click', () => {
-  const opened = nav.classList.toggle('open');
-  menuBtn.setAttribute('aria-expanded', opened ? 'true' : 'false');
+menuBtn.addEventListener("click", () => {
+  const opened = nav.classList.toggle("open");
+  menuBtn.setAttribute("aria-expanded", opened ? "true" : "false");
 });
 
-mobileMenu.querySelectorAll('a').forEach(link => {
-  link.addEventListener('click', () => {
-    nav.classList.remove('open');
-    menuBtn.setAttribute('aria-expanded', 'false');
+mobileMenu.querySelectorAll("a").forEach(link => {
+  link.addEventListener("click", () => {
+    nav.classList.remove("open");
+    menuBtn.setAttribute("aria-expanded", "false");
   });
 });
 
-// Schakel richting (LTR/RTL) automatisch bij taalkeuze
-document.querySelectorAll('.lang-btn').forEach(btn => {
-  btn.addEventListener('click', () => {
-    document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
-    btn.classList.add('active');
-    const lang = btn.dataset.lang;
-    document.documentElement.lang = lang;
-    document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
-  });
+// Taalknoppen koppelen
+document.querySelectorAll(".lang-btn").forEach(btn => {
+  btn.addEventListener("click", () => setLanguage(btn.dataset.lang));
 });
+
+// Onthoud gekozen taal bij herladen
+const savedLang = (() => {
+  try { return localStorage.getItem("sc_lang"); } catch (e) { return null; }
+})();
+setLanguage(savedLang || "nl");
 </script>
 
 </body>
