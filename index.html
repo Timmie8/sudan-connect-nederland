@@ -8,8 +8,8 @@
 <style>
 :root{--ink:#17211d;--green:#164b38;--green2:#237653;--gold:#e5a84b;--cream:#f7f5ef;--muted:#66736c;--line:#e6e9e4;--white:#fff}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;text-size-adjust:100%}
-body{margin:0;font-family:Inter,Arial,sans-serif;color:var(--ink);background:#fff;line-height:1.55;width:100%;min-height:100vh;overflow-x:hidden}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;text-size-adjust:100%;overflow-x:hidden}
+body{margin:0;font-family:Inter,Arial,sans-serif;color:var(--ink);background:#fff;line-height:1.55;width:100%;min-height:100vh;overflow-x:hidden;position:relative}
 a{color:inherit;text-decoration:none}
 img,svg,video,iframe{max-width:100%;height:auto}
 .wrap{width:100%;max-width:1160px;margin-left:auto;margin-right:auto;padding-left:16px;padding-right:16px}
@@ -141,7 +141,7 @@ footer{background:#101b16;color:#d8e2db;padding:42px 0 22px}
 .event-submit-fields ul{margin:5px 0 0;padding-inline-start:22px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px 22px}
 .event-submit-fields li{overflow-wrap:anywhere}
 
-/* RTL Adjustments */
+/* RTL Adjustments (Desktop Default) */
 html[dir="rtl"] body{font-family:Tahoma,Arial,sans-serif}
 html[dir="rtl"] .topbar .wrap,html[dir="rtl"] .section-head,html[dir="rtl"] .newsletter-inner,html[dir="rtl"] .footer-grid,html[dir="rtl"] .feature-grid{direction:rtl}
 html[dir="rtl"] nav{direction:rtl}
@@ -177,6 +177,9 @@ html[dir="rtl"] .event-submit-fields ul{padding-inline-start:22px;padding-inline
   .footer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .event-list { grid-template-columns: minmax(0, 1fr); }
   
+  /* CRITICAL FIX: Override RTL flex-direction on mobile to prevent off-screen rendering */
+  html[dir="rtl"] .hero-actions { flex-direction: column !important; justify-content: normal !important; }
+  html[dir="rtl"] .event { flex-direction: row !important; }
   html[dir="rtl"] .menu { margin-right: auto; margin-left: 0; }
 }
 
@@ -387,11 +390,18 @@ function setLanguage(lang){
   });
   updateEventEmail(lang);
   try { localStorage.setItem('sudanConnectLanguage', lang); } catch(e) {}
+  
+  // CRITICAL FIX: Force mobile browser to recalculate layout after RTL switch
+  // This prevents the "white screen until swipe" bug by triggering a reflow
+  if (window.innerWidth <= 900) {
+    setTimeout(() => {
+      window.dispatchEvent(new Event('resize'));
+    }, 50);
+  }
 }
 
 document.querySelectorAll('.lang-btn').forEach(btn=>btn.addEventListener('click',()=>setLanguage(btn.dataset.lang)));
 
-// Veilige localStorage toegang om crashes in privémodus te voorkomen
 let savedLang = 'nl';
 try {
   savedLang = localStorage.getItem('sudanConnectLanguage') || 'nl';
