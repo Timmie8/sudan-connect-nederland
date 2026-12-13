@@ -210,6 +210,8 @@ body{min-width:320px}
 html[dir="rtl"] .event-submit-copy,html[dir="rtl"] .event-submit-panel{direction:rtl;text-align:right}
 html[dir="rtl"] .event-submit-note{text-align:right}
 
+
+.event-submit-fields{margin:14px 0 16px;padding:14px 18px;background:#fff;border:1px solid var(--line);border-radius:12px;color:var(--ink);font-size:14px;line-height:1.7}.event-submit-fields strong{display:block;margin-bottom:5px;color:var(--green)}.event-submit-fields ul{margin:5px 0 0;padding-inline-start:22px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px 22px}.event-submit-fields li{overflow-wrap:anywhere}html[dir="rtl"] .event-submit-fields{text-align:right}html[dir="rtl"] .event-submit-fields ul{padding-inline-start:22px;padding-inline-end:0}@media(max-width:640px){.event-submit-fields ul{grid-template-columns:1fr}.event-submit-button{display:block;width:100%;text-align:center;box-sizing:border-box}}
 </style>
 </head>
 <body>
@@ -266,7 +268,19 @@ html[dir="rtl"] .event-submit-note{text-align:right}
     <div><h3 data-i18n="event_submit_title">Organiseer je een Sudanese bijeenkomst?</h3>
     <p data-i18n="event_submit_text">Stuur ons de datum, tijd, locatie, beschrijving en eventueel een poster. We beoordelen elke inzending voordat deze op Sudan Connect verschijnt.</p></div>
   </div>
-  <a class="event-submit-button" data-i18n="event_submit_button" href="mailto:sudan-connect@proton.me?subject=Evenement%20aanmelden%20-%20Sudan%20Connect&body=Naam%20evenement%3A%0ADatum%3A%0ATijd%3A%0ALocatie%3A%0ABeschrijving%3A%0AOrganisator%3A%0ALink%20of%20tickets%3A">Meld een evenement aan per e-mail</a>
+  <div class="event-submit-fields" aria-label="Event information to include">
+    <strong data-i18n="event_fields_intro">Vermeld in je e-mail de volgende gegevens:</strong>
+    <ul>
+      <li data-i18n="event_field_name">Naam evenement</li>
+      <li data-i18n="event_field_date">Datum</li>
+      <li data-i18n="event_field_time">Tijd</li>
+      <li data-i18n="event_field_location">Locatie</li>
+      <li data-i18n="event_field_description">Beschrijving</li>
+      <li data-i18n="event_field_organizer">Organisator</li>
+      <li data-i18n="event_field_link">Website- of ticketlink</li>
+    </ul>
+  </div>
+  <a class="event-submit-button" data-i18n="event_submit_button" href="mailto:sudan-connect@proton.me?subject=Evenement%20aanmelden%20-%20Sudan%20Connect">Meld een evenement aan per e-mail</a>
   <p class="event-submit-note" data-i18n="event_submit_note">Evenementen worden alleen na goedkeuring geplaatst.</p>
 </div>
 </div></section>
@@ -309,6 +323,10 @@ Object.assign(translations.ar,{news_intro:"أخبار متجددة عن السو
 Object.assign(translations.nl,{event_submit_title:"Organiseer je een Sudanese bijeenkomst?",event_submit_text:"Stuur ons de datum, tijd, locatie, beschrijving en eventueel een poster. We beoordelen elke inzending voordat deze op Sudan Connect verschijnt.",event_submit_button:"Meld een evenement aan per e-mail",event_submit_note:"Evenementen worden alleen na goedkeuring geplaatst."});
 Object.assign(translations.en,{event_submit_title:"Are you organising a Sudanese community event?",event_submit_text:"Send us the date, time, location, description and, if available, a poster. We review every submission before publishing it on Sudan Connect.",event_submit_button:"Submit an event by email",event_submit_note:"Events are published only after approval."});
 Object.assign(translations.ar,{event_submit_title:"هل بتنظّم فعالية للجالية السودانية؟",event_submit_text:"أرسل لينا تاريخ الفعالية ووقتها ومكانها ووصف مختصر عنها، ومعاها بوستر أو صورة لو متوفرة. بنراجع كل طلب قبل نشر الفعالية في سودان كونكت.",event_submit_button:"أرسل الفعالية عبر البريد الإلكتروني",event_submit_note:"بننشر الفعاليات بعد المراجعة والموافقة فقط."});
+
+Object.assign(translations.nl,{event_fields_intro:"Vermeld in je e-mail de volgende gegevens:",event_field_name:"Naam evenement",event_field_date:"Datum",event_field_time:"Tijd",event_field_location:"Locatie",event_field_description:"Beschrijving",event_field_organizer:"Organisator",event_field_link:"Website- of ticketlink"});
+Object.assign(translations.en,{event_fields_intro:"Please include the following details in your email:",event_field_name:"Event name",event_field_date:"Date",event_field_time:"Time",event_field_location:"Location",event_field_description:"Description",event_field_organizer:"Organizer",event_field_link:"Website or ticket link"});
+Object.assign(translations.ar,{event_fields_intro:"يرجى تضمين المعلومات التالية في رسالتك:",event_field_name:"اسم الفعالية",event_field_date:"التاريخ",event_field_time:"الوقت",event_field_location:"المكان",event_field_description:"وصف الفعالية",event_field_organizer:"اسم المنظّم أو الجهة المنظّمة",event_field_link:"رابط الموقع أو التذاكر"});
 
 function updateEventEmail(lang){
   const templates={
