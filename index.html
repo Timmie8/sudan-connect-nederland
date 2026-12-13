@@ -170,7 +170,6 @@ const NEWS_FEEDS = {
   diaspora: 'https://news.google.com/rss/search?q=(Sudanese+OR+Sudan)+AND+(Netherlands+OR+Dutch+OR+diaspora)&hl=en&gl=NL&ceid=NL:en',
   humanitarian: 'https://news.google.com/rss/search?q=Sudan+(humanitarian+OR+aid+OR+displacement+OR+refugees)&hl=en&gl=US&ceid=US:en'
 };
-const NEWS_API = 'https://api.rss2json.com/v1/api.json?rss_url=';
 function newsText(key){const lang=document.documentElement.lang||'nl';return (translations[lang]&&translations[lang][key])||translations.nl[key]||'';}
 function safeDate(value){const d=new Date(value);if(Number.isNaN(d.getTime()))return '';return new Intl.DateTimeFormat(document.documentElement.lang==='ar'?'ar':(document.documentElement.lang==='en'?'en-GB':'nl-NL'),{dateStyle:'medium'}).format(d);}
 function renderNews(targetId,items){
@@ -178,17 +177,52 @@ function renderNews(targetId,items){
   if(!items.length){const empty=document.createElement('div');empty.className='news-placeholder';empty.textContent=newsText('news_empty');target.appendChild(empty);return;}
   items.slice(0,3).forEach(item=>{
     const article=document.createElement('article');article.className='news-card';
-    const source=document.createElement('div');source.className='news-source';source.textContent=(item.author||item.feedTitle||'News source').replace(/^\s+|\s+$/g,'');
+    const source=document.createElement('div');source.className='news-source';source.textContent=(item.author||item.feedTitle||item.source||'News source').trim();
     const heading=document.createElement('h4');heading.textContent=item.title||'News update';
-    const date=document.createElement('div');date.className='news-date';date.textContent=safeDate(item.pubDate);
-    const link=document.createElement('a');link.href=item.link;link.target='_blank';link.rel='noopener noreferrer';link.textContent=document.documentElement.lang==='ar'?'اقرأ الخبر ←':(document.documentElement.lang==='en'?'Read article →':'Lees het artikel →');
+    const date=document.createElement('div');date.className='news-date';date.textContent=safeDate(item.pubDate||item.published||item.date);
+    const link=document.createElement('a');link.href=item.link||item.url||'#';link.target='_blank';link.rel='noopener noreferrer';link.textContent=document.documentElement.lang==='ar'?'اقرأ الخبر ←':(document.documentElement.lang==='en'?'Read article →':'Lees het artikel →');
     article.append(source,heading,date,link);target.appendChild(article);
   });
 }
+function parseRssXml(xmlText){
+  const xml=new DOMParser().parseFromString(xmlText,'text/xml');
+  if(xml.querySelector('parsererror'))throw new Error('Invalid RSS XML');
+  return Array.from(xml.querySelectorAll('item')).map(item=>({
+    title:item.querySelector('title')?.textContent?.trim()||'',
+    link:item.querySelector('link')?.textContent?.trim()||'',
+    pubDate:item.querySelector('pubDate')?.textContent?.trim()||'',
+    author:item.querySelector('source')?.textContent?.trim()||item.querySelector('author')?.textContent?.trim()||''
+  })).filter(item=>item.title&&item.link);
+}
+async function fetchWithTimeout(url,ms=12000){
+  const controller=new AbortController();const timer=setTimeout(()=>controller.abort(),ms);
+  try{return await fetch(url,{signal:controller.signal,cache:'no-store'});}finally{clearTimeout(timer);}
+}
 async function fetchNewsFeed(feedUrl){
-  const response=await fetch(NEWS_API+encodeURIComponent(feedUrl));if(!response.ok)throw new Error('Feed request failed');
-  const data=await response.json();if(data.status!=='ok'||!Array.isArray(data.items))throw new Error('Feed response invalid');
-  return data.items.map(item=>({...item,feedTitle:data.feed&&data.feed.title?data.feed.title:''}));
+  // Try RSS-to-JSON first; if unavailable or rate-limited, parse the original RSS via public proxies.
+  const encoded=encodeURIComponent(feedUrl);
+  try{
+    const response=await fetchWithTimeout('https://api.rss2json.com/v1/api.json?rss_url='+encoded);
+    if(response.ok){
+      const data=await response.json();
+      if(data.status==='ok'&&Array.isArray(data.items))return data.items.map(item=>({...item,feedTitle:data.feed&&data.feed.title?data.feed.title:''}));
+    }
+  }catch(e){/* continue with fallback */}
+  const proxyUrls=[
+    'https://api.allorigins.win/raw?url='+encoded,
+    'https://corsproxy.io/?url='+encoded
+  ];
+  let lastError;
+  for(const proxyUrl of proxyUrls){
+    try{
+      const response=await fetchWithTimeout(proxyUrl);
+      if(!response.ok)throw new Error('RSS proxy returned '+response.status);
+      const items=parseRssXml(await response.text());
+      if(items.length)return items;
+      throw new Error('RSS feed contained no items');
+    }catch(error){lastError=error;}
+  }
+  throw lastError||new Error('All RSS services failed');
 }
 async function loadAllNews(manual=false){
   const status=document.getElementById('newsUpdated');if(!status)return;
@@ -201,7 +235,7 @@ async function loadAllNews(manual=false){
     if(result.status==='fulfilled'){renderNews(id,result.value.items);successes++;}
     else{const target=document.getElementById(id);target.replaceChildren();const err=document.createElement('div');err.className='news-error';err.textContent=newsText('news_error');target.appendChild(err);}
   });
-  if(successes){status.textContent=(document.documentElement.lang==='ar'?'آخر تحديث: ':'Last updated: ')+safeDate(new Date().toISOString());}
+  if(successes){status.textContent=(document.documentElement.lang==='ar'?'آخر تحديث: ':document.documentElement.lang==='nl'?'Laatst bijgewerkt: ':'Last updated: ')+safeDate(new Date().toISOString());}
   else{status.textContent=newsText('news_error');}
 }
 loadAllNews();
