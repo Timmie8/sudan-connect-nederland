@@ -1,1433 +1,455 @@
 <!DOCTYPE html>
-<html lang="nl" dir="ltr">
+
+<html lang="nl">
 <head>
 <meta charset="utf-8"/>
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
-<meta name="description" content="Sudan Connect: nieuws, cultuur, evenementen en praktische informatie voor de Sudanese gemeenschap in Nederland. Nederlands, English and Arabic."/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="Sudan Connect: nieuws, cultuur, evenementen en praktische informatie voor de Sudanese gemeenschap in Nederland. Nederlands, English and Arabic." name="description"/>
 <title>Sudan Connect Nederland | Samen verbonden</title>
 <style>
-:root{
-  --ink:#17211d;
-  --green:#164b38;
-  --green2:#237653;
-  --gold:#e5a84b;
-  --cream:#f7f5ef;
-  --muted:#66736c;
-  --line:#e6e9e4;
-  --white:#fff;
-}
+:root{--ink:#17211d;--green:#164b38;--green2:#237653;--gold:#e5a84b;--cream:#f7f5ef;--muted:#66736c;--line:#e6e9e4;--white:#fff}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Inter,Arial,sans-serif;color:var(--ink);background:#fff;line-height:1.55}
+a{color:inherit;text-decoration:none}.wrap{width:min(1160px,92%);margin:auto}
+.topbar{background:var(--green);color:#eaf4ed;font-size:13px;padding:8px 0}.topbar .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{background:#fff;position:sticky;top:0;z-index:20;border-bottom:1px solid var(--line)}.nav{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.brand{display:flex;align-items:center;gap:11px;font-weight:900;letter-spacing:-.7px;font-size:21px}.brandmark{width:42px;height:42px;border-radius:13px;background:var(--green);display:grid;place-items:center;color:var(--gold);font-size:23px}
+.brand small{display:block;font-size:10px;letter-spacing:1.7px;color:var(--muted);font-weight:700;margin-top:-3px}
+nav{display:flex;align-items:center;gap:22px;font-size:14px;font-weight:700;color:#35443c}nav a:hover{color:var(--green2)}
+.nav-cta,.btn{display:inline-flex;align-items:center;justify-content:center;background:var(--gold);color:#1e281f;border:0;border-radius:9px;padding:12px 18px;font-weight:800;cursor:pointer}.nav-cta:hover,.btn:hover{filter:brightness(.96)}
+.menu{display:none;background:none;border:0;font-size:26px}
+.hero{background:linear-gradient(100deg,rgba(10,31,23,.94),rgba(10,31,23,.66)),url('https://images.unsplash.com/photo-1516026672322-bc52d61a55d5?auto=format&fit=crop&w=1900&q=85') center/cover;color:#fff;padding:92px 0 84px}
+.hero-content{max-width:720px}.eyebrow{color:var(--gold);font-size:12px;font-weight:900;letter-spacing:2px;text-transform:uppercase}
+h1{font-size:clamp(38px,6vw,68px);line-height:1.04;letter-spacing:-2px;margin:17px 0 20px}.hero p{font-size:18px;color:#e3ebe5;max-width:620px;margin:0 0 28px}.hero-actions{display:flex;gap:12px;flex-wrap:wrap}.btn-outline{border:1px solid #d5e0d8;color:#fff;padding:12px 18px;border-radius:9px;font-weight:800}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:55px;max-width:660px}.stat{border-left:2px solid var(--gold);padding-left:14px}.stat strong{display:block;font-size:22px}.stat span{font-size:12px;color:#d4dfd7}
+section{padding:70px 0}.section-head{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:28px}.section-head h2{font-size:clamp(27px,4vw,38px);letter-spacing:-1.1px;margin:5px 0}.section-head p{margin:0;color:var(--muted);max-width:570px}.kicker{color:var(--green2);font-size:11px;letter-spacing:1.8px;font-weight:900;text-transform:uppercase}
+.link{color:var(--green2);font-weight:800;font-size:14px;white-space:nowrap}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}.card{border:1px solid var(--line);border-radius:15px;overflow:hidden;background:#fff;transition:.2s}.card:hover{transform:translateY(-3px);box-shadow:0 12px 30px #152b1b12}
+.card-img{height:190px;background-size:cover;background-position:center;position:relative}.tag{position:absolute;left:15px;top:15px;background:#fff;color:var(--green);font-size:11px;font-weight:900;border-radius:30px;padding:6px 10px}.card-body{padding:19px}.meta{font-size:11px;color:var(--green2);font-weight:900;text-transform:uppercase;letter-spacing:1px}.card h3{font-size:19px;line-height:1.25;margin:8px 0}.card p{color:var(--muted);font-size:14px;margin:0 0 13px}.read{font-size:13px;font-weight:900;color:var(--green2)}
+.feature-band{background:var(--cream)}.feature-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:45px;align-items:center}.feature-photo{min-height:390px;border-radius:18px;background:url('https://images.unsplash.com/photo-1528605248644-14dd04022da1?auto=format&fit=crop&w=1100&q=85') center/cover}
+.feature-copy h2{font-size:38px;line-height:1.12;letter-spacing:-1px;margin:8px 0 15px}.feature-copy p{color:var(--muted)}.checks{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:22px 0}.check{font-size:14px;font-weight:700}.check:before{content:'✓';color:var(--green2);font-weight:900;margin-right:8px}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}.tile{background:var(--green);color:#fff;border-radius:14px;padding:22px;min-height:155px}.tile:nth-child(2){background:#a96e2c}.tile:nth-child(3){background:#283b32}.tile:nth-child(4){background:#4b594c}.tile .emoji{font-size:27px}.tile h3{margin:12px 0 5px;font-size:17px}.tile p{font-size:12px;color:#e1e9e2;margin:0}
+.events{background:#f8faf8}.event-list{display:grid;grid-template-columns:1fr 1fr;gap:14px}.event{display:flex;gap:16px;background:#fff;border:1px solid var(--line);padding:17px;border-radius:13px;align-items:center}.date{background:#f4ead8;border-radius:10px;text-align:center;padding:9px 12px;min-width:57px}.date b{display:block;font-size:21px;color:#8a581e;line-height:1}.date span{font-size:10px;font-weight:900;color:#8a581e}.event h3{margin:0 0 3px;font-size:16px}.event p{margin:0;color:var(--muted);font-size:12px}
+.newsletter{background:var(--green);color:#fff;padding:58px 0}.newsletter-inner{display:grid;grid-template-columns:1fr 1fr;gap:35px;align-items:center}.newsletter h2{font-size:36px;line-height:1.1;margin:7px 0 12px}.newsletter p{color:#d8e5dc;margin:0}.signup{background:#fff;border-radius:14px;padding:20px;color:var(--ink)}.signup label{font-size:12px;font-weight:800;display:block;margin:0 0 6px}.signup input,.signup select{width:100%;padding:13px;border:1px solid #dce2dc;border-radius:8px;font:inherit;margin-bottom:12px}.signup .btn{width:100%;background:var(--gold);font-size:15px}.fine{font-size:11px;color:#6b766e;margin-top:10px}.notice{font-size:13px;color:var(--green2);font-weight:700;margin-top:10px;display:none}
+footer{background:#101b16;color:#d8e2db;padding:42px 0 22px}.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:30px}.footer-grid p,.footer-grid a{font-size:13px;color:#bdc9c0}.footer-grid h4{color:#fff;margin:0 0 12px}.footer-links{display:grid;gap:8px}.copyright{border-top:1px solid #34443a;margin-top:30px;padding-top:17px;font-size:11px;color:#aab8ae;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+@media(max-width:850px){nav{display:none;position:absolute;top:76px;left:0;right:0;background:#fff;padding:18px 4%;border-bottom:1px solid var(--line);flex-direction:column;align-items:flex-start}.nav.open nav{display:flex}.menu{display:block}.nav-cta{display:none}.grid{grid-template-columns:repeat(2,1fr)}.tiles{grid-template-columns:repeat(2,1fr)}.feature-grid{grid-template-columns:1fr}.feature-photo{min-height:270px}.newsletter-inner{grid-template-columns:1fr}.footer-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.hero{padding:67px 0 55px}.stats{gap:8px;margin-top:38px}.stat strong{font-size:18px}.stat span{font-size:10px}.grid{grid-template-columns:1fr}.card-img{height:205px}.section-head{align-items:flex-start;flex-direction:column}.event-list{grid-template-columns:1fr}.tiles{grid-template-columns:1fr 1fr}.tile{padding:16px;min-height:145px}.checks{grid-template-columns:1fr}.footer-grid{grid-template-columns:1fr}.feature-copy h2,.newsletter h2{font-size:30px}}
 
-*,*::before,*::after{box-sizing:border-box}
-html{
-  scroll-behavior:smooth;
-  width:100%;
-  overflow-x:hidden;
-  -webkit-text-size-adjust:100%;
-  text-size-adjust:100%;
-}
-body{
-  margin:0;
-  width:100%;
-  min-width:320px;
-  overflow-x:hidden;
-  font-family:Inter,Arial,sans-serif;
-  color:var(--ink);
-  background:#fff;
-  line-height:1.55;
-}
-img,svg,video,iframe{max-width:100%;height:auto}
-a{color:inherit;text-decoration:none}
-button,a,input,select{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
-
-.wrap{
-  width:min(1160px, calc(100% - 32px));
-  margin-inline:auto;
-}
-
-/* Topbar */
-.topbar{
-  background:var(--green);
-  color:#eaf4ed;
-  font-size:13px;
-  padding:8px 0;
-}
-.topbar .wrap{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:8px 16px;
-  flex-wrap:wrap;
-}
-
-/* Header & Navigatie */
-header{
-  background:#fff;
-  position:sticky;
-  top:0;
-  z-index:40;
-  border-bottom:1px solid var(--line);
-}
-.nav{
-  min-height:76px;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:16px;
-}
-.brand{
-  display:flex;
-  align-items:center;
-  gap:11px;
-  font-weight:900;
-  letter-spacing:-.7px;
-  font-size:21px;
-  flex-shrink:0;
-}
-.brandmark{
-  width:42px;
-  height:42px;
-  border-radius:13px;
-  background:var(--green);
-  display:grid;
-  place-items:center;
-  color:var(--gold);
-  font-size:23px;
-  flex-shrink:0;
-}
-.brand small{
-  display:block;
-  font-size:10px;
-  letter-spacing:1.7px;
-  color:var(--muted);
-  font-weight:700;
-  margin-top:-3px;
-}
-nav{
-  display:flex;
-  align-items:center;
-  gap:20px;
-  font-size:14px;
-  font-weight:700;
-  color:#35443c;
-}
-nav a:hover{color:var(--green2)}
-
-.nav-cta,.btn{
-  display:inline-flex;
-  align-items:center;
-  justify-content:center;
-  background:var(--gold);
-  color:#1e281f;
-  border:0;
-  border-radius:9px;
-  padding:12px 18px;
-  font-weight:800;
-  cursor:pointer;
-  text-align:center;
-}
-.nav-cta:hover,.btn:hover{filter:brightness(.96)}
-
-.menu{
-  display:none;
-  background:none;
-  border:1px solid var(--line);
-  border-radius:9px;
-  font-size:22px;
-  color:var(--ink);
-  cursor:pointer;
-}
-
-/* Taalwisselaar */
-.language-switch{
-  display:flex;
-  align-items:center;
-  gap:4px;
-  padding:4px;
-  background:#f0f3ef;
-  border:1px solid #dfe6df;
-  border-radius:11px;
-  flex-shrink:0;
-}
-.lang-btn{
-  border:0;
-  background:transparent;
-  color:#34443a;
-  padding:8px 10px;
-  border-radius:8px;
-  font-size:10px;
-  font-weight:900;
-  letter-spacing:.35px;
-  cursor:pointer;
-  white-space:nowrap;
-}
-.lang-btn.active{
-  background:var(--green);
-  color:#fff;
-  box-shadow:0 2px 7px #102d1e22;
-}
-.lang-btn:focus-visible{
-  outline:3px solid var(--gold);
-  outline-offset:2px;
-}
-
-/* Hero */
-.hero{
-  background:linear-gradient(100deg,rgba(10,31,23,.94),rgba(10,31,23,.68)),url('https://images.unsplash.com/photo-1516026672322-bc52d61a55d5?auto=format&fit=crop&w=1900&q=85') center/cover;
-  color:#fff;
-  padding:88px 0 80px;
-}
-.hero-content{max-width:720px}
-.eyebrow{
-  color:var(--gold);
-  font-size:12px;
-  font-weight:900;
-  letter-spacing:2px;
-  text-transform:uppercase;
-}
-h1{
-  font-size:clamp(34px,6vw,66px);
-  line-height:1.05;
-  letter-spacing:-1.8px;
-  margin:16px 0 18px;
-}
-.hero p{
-  font-size:18px;
-  color:#e3ebe5;
-  max-width:620px;
-  margin:0 0 28px;
-}
-.hero-actions{
-  display:flex;
-  gap:12px;
-  flex-wrap:wrap;
-}
-.btn-outline{
-  display:inline-flex;
-  align-items:center;
-  justify-content:center;
-  border:1px solid #d5e0d8;
-  color:#fff;
-  padding:12px 18px;
-  border-radius:9px;
-  font-weight:800;
-}
-.stats{
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:14px;
-  margin-top:52px;
-  max-width:660px;
-}
-.stat{
-  border-inline-start:2px solid var(--gold);
-  padding-inline-start:14px;
-}
-.stat strong{display:block;font-size:22px}
-.stat span{font-size:12px;color:#d4dfd7}
-
-/* Secties algemeen */
-section{padding:68px 0}
-.section-head{
-  display:flex;
-  justify-content:space-between;
-  align-items:flex-end;
-  gap:20px;
-  margin-bottom:28px;
-}
-.section-head h2{
-  font-size:clamp(26px,4vw,38px);
-  letter-spacing:-1px;
-  margin:5px 0;
-}
-.section-head p{
-  margin:0;
-  color:var(--muted);
-  max-width:570px;
-}
-.kicker{
-  color:var(--green2);
-  font-size:11px;
-  letter-spacing:1.8px;
-  font-weight:900;
-  text-transform:uppercase;
-}
-.link{
-  color:var(--green2);
-  font-weight:800;
-  font-size:14px;
-  white-space:nowrap;
-}
-
-/* Grids & Cards */
-.grid{
-  display:grid;
-  grid-template-columns:repeat(3,minmax(0,1fr));
-  gap:22px;
-}
-.card,.tile,.event,.news-card,.feature-copy,.signup,.event-submit-panel{
-  min-width:0;
-  max-width:100%;
-}
-.card{
-  border:1px solid var(--line);
-  border-radius:15px;
-  overflow:hidden;
-  background:#fff;
-  transition:.2s;
-}
-.card:hover{
-  transform:translateY(-3px);
-  box-shadow:0 12px 30px #152b1b12;
-}
-.card-body{padding:20px}
-.meta{
-  font-size:11px;
-  color:var(--green2);
-  font-weight:900;
-  text-transform:uppercase;
-  letter-spacing:1px;
-}
-.card h3{font-size:19px;line-height:1.25;margin:8px 0}
-.card p{color:var(--muted);font-size:14px;margin:0 0 13px}
-.read{font-size:13px;font-weight:900;color:var(--green2)}
-
-/* Nieuws */
-.live-news{background:#fbfcfa}
-.news-refresh{
-  border:1px solid #dce5dc;
-  background:#fff;
-  color:var(--green);
-  border-radius:9px;
-  padding:11px 15px;
-  font:700 13px Inter,Arial,sans-serif;
-  cursor:pointer;
-  white-space:nowrap;
-}
-.news-refresh:hover{background:#edf4ee}
-.news-updated{font-size:12px;color:var(--muted);margin:-12px 0 24px}
-.news-category{margin:28px 0 36px}
-.news-category-head{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:12px;
-  margin-bottom:15px;
-}
-.news-category-head h3{margin:0;color:var(--green);font-size:21px}
-.news-category-head span{
-  font-size:11px;
-  color:var(--muted);
-  font-weight:800;
-  text-transform:uppercase;
-  letter-spacing:.8px;
-}
-.news-card{
-  border:1px solid var(--line);
-  border-radius:14px;
-  background:#fff;
-  padding:19px;
-  display:flex;
-  flex-direction:column;
-  min-height:200px;
-  box-shadow:0 3px 14px #17211d08;
-}
-.news-card .news-source{
-  font-size:10px;
-  font-weight:900;
-  color:var(--green2);
-  text-transform:uppercase;
-  letter-spacing:.8px;
-}
-.news-card h4{font-size:17px;line-height:1.35;margin:10px 0;overflow-wrap:anywhere}
-.news-card .news-date{font-size:11px;color:var(--muted);margin-top:auto;padding-top:10px}
-.news-card a{color:var(--green2);font-weight:900;font-size:13px;margin-top:12px}
-.news-placeholder,.news-error{
-  border:1px dashed #cbd8cd;
-  border-radius:12px;
-  padding:18px;
-  color:var(--muted);
-  font-size:13px;
-  grid-column:1/-1;
-  background:#fff;
-}
-.news-disclaimer{font-size:11px;color:var(--muted);max-width:850px;margin:10px 0 0}
-
-/* Community Feature */
-.feature-band{background:var(--cream)}
-.feature-grid{
-  display:grid;
-  grid-template-columns:1.05fr .95fr;
-  gap:45px;
-  align-items:center;
-}
-.feature-photo{
-  min-height:380px;
-  border-radius:18px;
-  background:url('https://images.unsplash.com/photo-1528605248644-14dd04022da1?auto=format&fit=crop&w=1100&q=85') center/cover;
-}
-.feature-copy h2{
-  font-size:clamp(28px,4vw,38px);
-  line-height:1.12;
-  letter-spacing:-1px;
-  margin:8px 0 15px;
-}
-.feature-copy p{color:var(--muted)}
-.checks{
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:12px;
-  margin:22px 0;
-}
-.check{font-size:14px;font-weight:700}
-.check::before{
-  content:'✓';
-  color:var(--green2);
-  font-weight:900;
-  margin-inline-end:8px;
-}
-
-/* Cultuur Tiles */
-.tiles{
-  display:grid;
-  grid-template-columns:repeat(4,minmax(0,1fr));
-  gap:15px;
-}
-.tile{
-  background:var(--green);
-  color:#fff;
-  border-radius:14px;
-  padding:22px;
-  min-height:155px;
-  display:block;
-}
-.tile:nth-child(2){background:#a96e2c}
-.tile:nth-child(3){background:#283b32}
-.tile:nth-child(4){background:#4b594c}
-.tile .emoji{font-size:27px}
-.tile h3{margin:12px 0 5px;font-size:17px}
-.tile p{font-size:12px;color:#e1e9e2;margin:0}
-
-/* Agenda & Evenementen */
-.events{background:#f8faf8}
-.event-list{
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:14px;
-}
-.event{
-  display:flex;
-  gap:16px;
-  background:#fff;
-  border:1px solid var(--line);
-  padding:17px;
-  border-radius:13px;
-  align-items:center;
-}
-.date{
-  background:#f4ead8;
-  border-radius:10px;
-  text-align:center;
-  padding:9px 12px;
-  min-width:57px;
-  flex-shrink:0;
-}
-.date b{display:block;font-size:21px;color:#8a581e;line-height:1}
-.date span{font-size:10px;font-weight:900;color:#8a581e}
-.event h3{margin:0 0 3px;font-size:16px}
-.event p{margin:0;color:var(--muted);font-size:12px}
-
-.event-submit-panel{
-  margin-top:22px;
-  padding:22px;
-  border:1px solid #dfe8df;
-  border-radius:16px;
-  background:#fff;
-  display:flex;
-  flex-direction:column;
-  gap:14px;
-}
-.event-submit-copy{
-  display:flex;
-  align-items:flex-start;
-  gap:14px;
-}
-.event-submit-icon{font-size:30px;line-height:1.2;flex-shrink:0}
-.event-submit-copy h3{margin:0 0 5px;font-size:18px;line-height:1.3;color:var(--green)}
-.event-submit-copy p{margin:0;color:var(--muted);font-size:14px}
-
-.event-submit-fields{
-  padding:14px 18px;
-  background:#fbfcfa;
-  border:1px solid var(--line);
-  border-radius:12px;
-  color:var(--ink);
-  font-size:14px;
-  line-height:1.7;
-}
-.event-submit-fields strong{display:block;margin-bottom:5px;color:var(--green)}
-.event-submit-fields ul{
-  margin:5px 0 0;
-  padding-inline-start:20px;
-  display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:4px 22px;
-}
-.event-submit-button{
-  display:inline-flex;
-  justify-content:center;
-  align-items:center;
-  align-self:flex-start;
-  text-align:center;
-  padding:13px 20px;
-  border-radius:10px;
-  background:var(--gold);
-  color:#1e281f;
-  font-weight:800;
-}
-.event-submit-note{margin:0;color:var(--muted);font-size:12px}
-
-/* Nieuwsbrief */
-.newsletter{
-  background:var(--green);
-  color:#fff;
-  padding:58px 0;
-}
-.newsletter-inner{
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:35px;
-  align-items:center;
-}
-.newsletter h2{
-  font-size:clamp(26px,4vw,36px);
-  line-height:1.12;
-  margin:7px 0 12px;
-}
-.newsletter p{color:#d8e5dc;margin:0}
-.signup{
-  background:#fff;
-  border-radius:14px;
-  padding:20px;
-  color:var(--ink);
-}
-.signup label{font-size:13px;font-weight:800;display:block;margin:0 0 6px}
-.signup input,.signup select{
-  width:100%;
-  padding:12px 13px;
-  border:1px solid #dce2dc;
-  border-radius:8px;
-  font:inherit;
-  margin-bottom:12px;
-  background:#fff;
-}
-.signup .btn{width:100%;font-size:15px;min-height:48px}
-.signup .btn:disabled{opacity:.65;cursor:wait}
-.form-status{
-  display:none;
-  margin:12px 0 0;
-  padding:10px 12px;
-  border-radius:8px;
-  font-size:13px;
-  font-weight:700;
-  line-height:1.45;
-}
-.fine{font-size:11px;color:#6b766e;margin-top:10px}
-
-/* Footer */
-footer{
-  background:#101b16;
-  color:#d8e2db;
-  padding:42px 0 24px;
-}
-.footer-grid{
-  display:grid;
-  grid-template-columns:1.4fr 1fr 1fr;
-  gap:30px;
-}
-.footer-grid p,.footer-grid a{font-size:13px;color:#bdc9c0}
-.footer-grid h4{color:#fff;margin:0 0 12px}
-.footer-links{display:grid;gap:8px}
-.copyright{
-  border-top:1px solid #34443a;
-  margin-top:30px;
-  padding-top:17px;
-  font-size:11px;
-  color:#aab8ae;
-  display:flex;
-  justify-content:space-between;
-  gap:10px;
-  flex-wrap:wrap;
-}
-
-/* RTL (Arabisch) ondersteuning */
+.language-switch{display:flex;align-items:center;gap:5px;padding:5px;background:#f0f3ef;border:1px solid #dfe6df;border-radius:12px;flex-shrink:0}
+.lang-btn{border:0;background:transparent;color:#34443a;padding:9px 10px;border-radius:8px;font-size:10px;font-weight:900;letter-spacing:.35px;cursor:pointer;white-space:nowrap}
+.lang-btn.active{background:var(--green);color:#fff;box-shadow:0 2px 7px #102d1e22}
+.lang-btn:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 html[dir="rtl"] body{font-family:Tahoma,Arial,sans-serif}
-html[dir="rtl"] .lang-btn{unicode-bidi:plaintext}
+html[dir="rtl"] .topbar .wrap,html[dir="rtl"] .section-head,html[dir="rtl"] .newsletter-inner,html[dir="rtl"] .footer-grid,html[dir="rtl"] .feature-grid{direction:rtl}
+html[dir="rtl"] nav{direction:rtl}
+html[dir="rtl"] .check:before{margin-left:8px;margin-right:0}
+html[dir="rtl"] .tag{left:auto;right:15px}
+html[dir="rtl"] .stat{border-left:0;border-right:2px solid var(--gold);padding-left:0;padding-right:14px}
+html[dir="rtl"] .hero-content,html[dir="rtl"] .feature-copy,html[dir="rtl"] .signup{text-align:right}
+html[dir="rtl"] .hero-actions{flex-direction:row-reverse;justify-content:flex-end}
+html[dir="rtl"] .signup input,html[dir="rtl"] .signup select{text-align:right}
+html[dir="rtl"] .event{flex-direction:row-reverse;text-align:right}
+html[dir="rtl"] .date{text-align:center}
+@media(max-width:850px){.nav{flex-wrap:wrap;padding:10px 0;gap:10px}.language-switch{margin-left:auto}.nav.open nav{top:116px}.lang-btn{padding:8px 7px;font-size:9px}}
+@media(max-width:560px){.language-switch{gap:2px}.lang-btn{padding:8px 6px;font-size:8px}.brand{font-size:18px}.brandmark{width:37px;height:37px}}
 
-/* =========================================================
-   TABLET & MOBIEL (<= 900px)
-   ========================================================= */
-@media (max-width:900px){
-  .nav{
-    position:relative;
-    flex-wrap:wrap;
-    gap:10px;
-    padding:10px 0;
-    min-height:0;
-  }
-  .brand{
-    flex:1 1 auto;
-    min-width:0;
-  }
-  .menu{
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    width:44px;
-    height:44px;
-    flex:0 0 44px;
-  }
-  .nav-cta{display:none}
-  .language-switch{
-    order:3;
-    flex:1 0 100%;
-    width:100%;
-    justify-content:stretch;
-  }
-  .lang-btn{
-    flex:1 1 0;
-    min-height:38px;
-    padding:8px 4px;
-    font-size:11px;
-  }
-  header .nav nav{
-    display:none;
-    position:absolute;
-    top:100%;
-    inset-inline:0;
-    width:100%;
-    z-index:50;
-    padding:8px 16px;
-    background:#fff;
-    border:1px solid var(--line);
-    border-radius:0 0 14px 14px;
-    box-shadow:0 14px 28px #17211d20;
-    flex-direction:column;
-    align-items:stretch;
-    gap:0;
-  }
-  header .nav.open nav{display:flex}
-  header .nav nav a{
-    display:block;
-    width:100%;
-    padding:13px 4px;
-    border-bottom:1px solid #edf0ec;
-    font-size:15px;
-  }
+.live-news{background:#fbfcfa}.news-refresh{border:1px solid #dce5dc;background:#fff;color:var(--green);border-radius:9px;padding:11px 15px;font:700 13px Inter,Arial,sans-serif;cursor:pointer;white-space:nowrap}.news-refresh:hover{background:#edf4ee}.news-updated{font-size:12px;color:var(--muted);margin:-12px 0 24px}.news-category{margin:28px 0 38px}.news-category-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:15px}.news-category-head h3{margin:0;color:var(--green);font-size:21px}.news-category-head span{font-size:11px;color:var(--muted);font-weight:800;text-transform:uppercase;letter-spacing:.8px}.news-card{border:1px solid var(--line);border-radius:14px;background:#fff;padding:19px;display:flex;flex-direction:column;min-height:220px;box-shadow:0 3px 14px #17211d08}.news-card .news-source{font-size:10px;font-weight:900;color:var(--green2);text-transform:uppercase;letter-spacing:.8px}.news-card h4{font-size:17px;line-height:1.35;margin:10px 0}.news-card .news-date{font-size:11px;color:var(--muted);margin-top:auto;padding-top:10px}.news-card a{color:var(--green2);font-weight:900;font-size:13px;margin-top:12px}.news-placeholder,.news-error{border:1px dashed #cbd8cd;border-radius:12px;padding:18px;color:var(--muted);font-size:13px;grid-column:1/-1;background:#fff}.news-disclaimer{font-size:11px;color:var(--muted);max-width:850px;margin:10px 0 0}.news-category .grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:850px){.news-category .grid{grid-template-columns:repeat(2,minmax(0,1fr))}.news-category-head{align-items:flex-start;flex-direction:column}}
+@media(max-width:560px){.news-category .grid{grid-template-columns:1fr}.news-refresh{padding:9px 11px}}
+
+
+/* Mobile readability improvements for Dutch, English and Arabic */
+html{width:100%;overflow-x:hidden;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{width:100%;min-width:0;overflow-x:hidden}
+img,svg,video,iframe{max-width:100%}
+.wrap{width:min(1160px, calc(100% - 32px))}
+button,a,input,select{touch-action:manipulation}
+a,button{ -webkit-tap-highlight-color:transparent }
+.hero p,.section-head p,.feature-copy p,.tile p,.card p,.event p,.newsletter p,.footer-grid p{overflow-wrap:anywhere}
+.card,.tile,.event,.signup,.news-card{min-width:0}
+.signup input,.signup select{min-width:0;max-width:100%}
+.news-card h4,.news-card a{overflow-wrap:anywhere}
+@media(max-width:850px){
+  .nav{position:relative;min-height:0;display:flex;flex-wrap:wrap;gap:8px 10px;padding:10px 0}
+  .brand{min-width:0;flex:1 1 auto}
+  .menu{display:block;flex:0 0 44px;width:44px;height:44px;order:2}
+  .language-switch{order:3;flex:1 0 100%;width:100%;margin:0;justify-content:center;gap:6px;padding:5px}
+  .lang-btn{flex:1 1 0;min-width:0;min-height:40px;padding:8px 5px;font-size:clamp(8px,2.1vw,10px);letter-spacing:0;white-space:normal;line-height:1.2}
+  header .nav nav{display:none;position:absolute;top:100%;left:0;right:0;width:100%;z-index:30;padding:12px 16px;background:#fff;border:1px solid var(--line);border-top:0;border-radius:0 0 12px 12px;box-shadow:0 12px 24px #17211d18;gap:0}
+  .nav.open nav{display:flex;align-items:stretch}
+  header .nav nav a{display:block;width:100%;padding:12px 4px;border-bottom:1px solid #edf0ec;font-size:15px;line-height:1.4}
   header .nav nav a:last-child{border-bottom:0}
-
-  .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .feature-grid,.newsletter-inner{grid-template-columns:1fr;gap:26px}
-  .feature-photo{min-height:260px}
-  .footer-grid{grid-template-columns:1fr 1fr}
-}
-
-/* =========================================================
-   TELEFOON MODUS (<= 600px)
-   ========================================================= */
-@media (max-width:600px){
-  .wrap{width:calc(100% - 28px)}
-  .topbar{font-size:11px;text-align:center}
-  .topbar .wrap{justify-content:center;gap:4px}
-
-  .brand{font-size:17px;gap:8px}
-  .brandmark{width:36px;height:36px;border-radius:10px;font-size:20px}
-  .brand small{font-size:9px;letter-spacing:1.2px}
-
-  section{padding:46px 0}
-  .hero{padding:48px 0 42px}
-  .hero h1{
-    font-size:clamp(30px, 8.8vw, 42px);
-    line-height:1.1;
-    letter-spacing:-.8px;
-  }
+  .nav-cta{display:none}
+  .hero{padding:64px 0 52px}
+  .hero-content{max-width:100%}
+  .hero h1{font-size:clamp(34px,8vw,52px);letter-spacing:-1.2px;overflow-wrap:anywhere}
   .hero p{font-size:16px}
-  .hero-actions{
-    display:grid;
-    grid-template-columns:1fr;
-    gap:10px;
-  }
-  .hero-actions a{
-    width:100%;
-    min-height:46px;
-  }
-  .stats{
-    grid-template-columns:1fr 1fr;
-    gap:14px;
-    margin-top:30px;
-  }
+  section{padding:54px 0}
+  .section-head{align-items:flex-start}
+  .feature-grid{gap:26px}
+  .newsletter{padding:46px 0}
+}
+@media(max-width:560px){
+  .wrap{width:calc(100% - 28px)}
+  .topbar{font-size:11px;line-height:1.45}
+  .topbar .wrap{gap:4px;justify-content:center;text-align:center}
+  .brand{font-size:17px;letter-spacing:-.4px;gap:8px}
+  .brand small{font-size:9px;letter-spacing:1.2px}
+  .brandmark{width:36px;height:36px;border-radius:10px;font-size:20px}
+  .hero{padding:52px 0 44px}
+  .hero h1{font-size:clamp(32px,9vw,43px);line-height:1.08;margin:14px 0 16px}
+  .hero-actions{display:grid;grid-template-columns:1fr;gap:10px}
+  .hero-actions .btn,.hero-actions .btn-outline{width:100%;min-height:46px;text-align:center}
+  .stats{grid-template-columns:1fr 1fr;gap:14px;margin-top:30px}
   .stat:last-child{grid-column:1/-1}
-  .stat strong{font-size:18px}
-
-  .section-head{
-    flex-direction:column;
-    align-items:flex-start;
-    gap:10px;
-  }
-  .grid,.event-list{grid-template-columns:1fr}
+  .stat strong{font-size:17px}
+  .stat span{font-size:11px}
+  .section-head h2{font-size:clamp(25px,7vw,32px);line-height:1.15}
+  .section-head p{font-size:14px}
+  .grid,.news-category .grid{grid-template-columns:1fr}
+  .card-body{padding:16px}
   .tiles{grid-template-columns:1fr 1fr;gap:10px}
-  .tile{padding:15px;min-height:138px}
-  .tile h3{font-size:15px}
-  .checks{grid-template-columns:1fr;gap:10px}
-  .feature-photo{min-height:210px}
-
+  .tile{padding:14px;min-height:140px}
+  .tile h3{font-size:15px;line-height:1.25}
+  .tile p{font-size:12px;line-height:1.45}
+  .feature-photo{min-height:220px}
+  .feature-copy h2,.newsletter h2{font-size:clamp(26px,7vw,31px);line-height:1.15}
+  .checks{gap:10px}
   .event{align-items:flex-start;padding:14px;gap:12px}
-  .event-submit-panel{padding:16px}
-  .event-submit-fields ul{grid-template-columns:1fr}
-  .event-submit-button{width:100%;min-height:46px}
-
-  /* Voorkomt automatisch inzoomen op iOS bij invoervelden */
+  .event h3{font-size:15px;line-height:1.35}
+  .event p{font-size:12px}
+  .newsletter-inner{gap:22px}
+  .signup{padding:16px}
+  .signup label{font-size:13px;line-height:1.4}
   .signup input,.signup select{font-size:16px;min-height:46px}
-
-  .footer-grid{grid-template-columns:1fr;gap:22px}
-  .copyright{flex-direction:column}
+  .signup .btn{min-height:48px}
+  .news-category-head h3{font-size:18px;line-height:1.3}
+  .news-card{padding:16px;min-height:0}
+  .news-card h4{font-size:16px}
+  .news-refresh{min-height:42px}
+  .footer-grid{gap:22px}
+  .copyright{font-size:10px;line-height:1.5}
 }
+/* Arabic: preserve right-to-left flow without clipping long text */
+html[dir="rtl"]{direction:rtl}
+html[dir="rtl"] .wrap,html[dir="rtl"] .card-body,html[dir="rtl"] .tile,html[dir="rtl"] .news-card{text-align:right}
+html[dir="rtl"] .language-switch{direction:rtl}
+html[dir="rtl"] .lang-btn{unicode-bidi:plaintext}
+html[dir="rtl"] .topbar .wrap{direction:rtl}
+@media(max-width:850px){html[dir="rtl"] .menu{margin-right:auto;margin-left:0}html[dir="rtl"] .brand{order:1}html[dir="rtl"] .language-switch{order:3}}
 
-/* Zeer kleine telefoons (<= 360px) */
-@media (max-width:360px){
-  .tiles{grid-template-columns:1fr}
-  .lang-btn{font-size:10px;padding:7px 2px}
+
+/* Final responsive layout overrides: force the same fluid layout on phones and tablets. */
+*,*::before,*::after{box-sizing:border-box}
+html,body{max-width:100%;overflow-x:hidden}
+body{min-width:320px}
+.wrap{width: min(1160px, calc(100% - 32px));margin-left:auto;margin-right:auto}
+.grid,.news-category .grid,.event-list,.tiles,.feature-grid,.newsletter-inner,.footer-grid{min-width:0}
+.card,.tile,.event,.news-card,.feature-copy,.signup,.event-submit-panel{min-width:0;max-width:100%}
+.event-submit-panel{margin-top:22px;padding:22px;border:1px solid #dfe8df;border-radius:16px;background:#fff;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px 22px;align-items:center}
+.event-submit-copy{display:flex;align-items:flex-start;gap:14px;min-width:0}
+.event-submit-icon{font-size:30px;line-height:1.2}
+.event-submit-copy h3{margin:0 0 5px;font-size:18px;line-height:1.3;color:var(--green)}
+.event-submit-copy p{margin:0;color:var(--muted);font-size:14px;overflow-wrap:anywhere}
+.event-submit-button{display:inline-flex;justify-content:center;align-items:center;text-align:center;padding:13px 17px;border-radius:10px;background:var(--gold);color:#1e281f;font-weight:800;line-height:1.35;overflow-wrap:anywhere}
+.event-submit-note{grid-column:1/-1;margin:0;color:var(--muted);font-size:12px}
+@media screen and (max-width:900px){
+  .wrap{width:calc(100% - 32px)}
+  .nav{position:relative;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 10px;padding:10px 0;min-height:0}
+  .brand{flex:1 1 calc(100% - 60px);min-width:0}
+  .menu{display:flex;align-items:center;justify-content:center;order:2;width:44px;height:44px;flex:0 0 44px}
+  .language-switch{order:3;display:flex;flex:1 0 100%;width:100%;margin:0;justify-content:stretch;gap:5px}
+  .lang-btn{flex:1 1 0;min-width:0;white-space:normal;line-height:1.25;font-size:clamp(9px,2.4vw,12px);padding:9px 5px}
+  header .nav nav{display:none;position:absolute;top:100%;left:0;right:0;width:100%;z-index:50;padding:8px 16px;background:#fff;border:1px solid var(--line);border-radius:0 0 12px 12px;box-shadow:0 12px 24px #17211d18;flex-direction:column;align-items:stretch;gap:0}
+  header .nav.open nav{display:flex}
+  header .nav nav a{display:block;width:100%;padding:13px 4px;border-bottom:1px solid #edf0ec;font-size:15px;line-height:1.4}
+  header .nav nav a:last-child{border-bottom:0}
+  .nav-cta{display:none}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .feature-grid,.newsletter-inner{grid-template-columns:minmax(0,1fr)}
+  .footer-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .news-category .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
+@media screen and (max-width:600px){
+  .wrap{width:calc(100% - 28px)}
+  .topbar{font-size:11px;line-height:1.45}
+  .topbar .wrap{justify-content:center;text-align:center}
+  section{padding:44px 0}
+  .hero{padding:48px 0 42px}
+  .hero h1{font-size:clamp(30px,9vw,42px);line-height:1.1;letter-spacing:-.7px;overflow-wrap:anywhere}
+  .hero p{font-size:16px;line-height:1.55}
+  .hero-actions{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+  .hero-actions a{width:100%;min-height:46px;justify-content:center;text-align:center}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin-top:28px}
+  .stat:last-child{grid-column:1/-1}
+  .grid,.news-category .grid,.event-list{grid-template-columns:minmax(0,1fr)}
+  .tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .section-head{display:flex;flex-direction:column;align-items:flex-start;gap:12px}
+  .section-head h2{font-size:clamp(24px,7vw,32px);line-height:1.18}
+  .section-head p{font-size:14px}
+  .feature-grid{gap:20px}
+  .feature-photo{min-height:210px}
+  .feature-copy h2,.newsletter h2{font-size:clamp(25px,7vw,31px);line-height:1.2}
+  .event{align-items:flex-start;gap:11px;padding:13px}
+  .event-submit-panel{grid-template-columns:minmax(0,1fr);padding:17px;gap:13px}
+  .event-submit-copy h3{font-size:17px}
+  .event-submit-copy p{font-size:13px}
+  .event-submit-button{width:100%;min-height:48px}
+  .event-submit-note{grid-column:1}
+  .newsletter-inner{gap:20px}
+  .signup{padding:16px}
+  .signup input,.signup select{font-size:16px;min-height:46px}
+  .footer-grid{grid-template-columns:minmax(0,1fr);gap:20px}
+  .copyright{display:block;line-height:1.6}
+}
+@media screen and (max-width:360px){
+  .wrap{width:calc(100% - 22px)}
+  .brand{font-size:15px}
+  .lang-btn{font-size:9px;padding:8px 3px}
+  .tiles{grid-template-columns:minmax(0,1fr)}
+}
+html[dir="rtl"] .event-submit-copy,html[dir="rtl"] .event-submit-panel{direction:rtl;text-align:right}
+html[dir="rtl"] .event-submit-note{text-align:right}
+
+
+.event-submit-fields{margin:14px 0 16px;padding:14px 18px;background:#fff;border:1px solid var(--line);border-radius:12px;color:var(--ink);font-size:14px;line-height:1.7}.event-submit-fields strong{display:block;margin-bottom:5px;color:var(--green)}.event-submit-fields ul{margin:5px 0 0;padding-inline-start:22px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px 22px}.event-submit-fields li{overflow-wrap:anywhere}html[dir="rtl"] .event-submit-fields{text-align:right}html[dir="rtl"] .event-submit-fields ul{padding-inline-start:22px;padding-inline-end:0}@media(max-width:640px){.event-submit-fields ul{grid-template-columns:1fr}.event-submit-button{display:block;width:100%;text-align:center;box-sizing:border-box}}
 </style>
 </head>
 <body>
-
-<div class="topbar">
-  <div class="wrap">
-    <span data-i18n="top">🇸🇩 Een plek voor de Sudanese gemeenschap in Nederland</span>
-    <span data-i18n="topright">Nieuws • Cultuur • Mensen • Kansen</span>
-  </div>
-</div>
-
-<header>
-  <div class="wrap nav" id="nav">
-    <a class="brand" href="#home">
-      <span class="brandmark">س</span>
-      <span>SUDAN CONNECT<small data-i18n="brand_sub">NEDERLAND</small></span>
-    </a>
-
-    <nav id="mobileMenu">
-      <a data-i18n="nav_news" href="#nieuws">Nieuws</a>
-      <a data-i18n="nav_community" href="#community">Community</a>
-      <a data-i18n="nav_culture" href="#cultuur">Cultuur</a>
-      <a data-i18n="nav_events" href="#agenda">Agenda</a>
-      <a data-i18n="nav_guide" href="#gids">Praktische gids</a>
-    </nav>
-
-    <a class="nav-cta" data-i18n="nav_join" href="#nieuwsbrief">Schrijf je in</a>
-
-    <button aria-label="Menu openen" class="menu" id="menuBtn" data-i18n-aria="menu_label" aria-expanded="false" type="button">☰</button>
-
-    <div aria-label="Choose language" class="language-switch" role="group">
-      <button class="lang-btn active" data-lang="nl" type="button">NEDERLANDS</button>
-      <button class="lang-btn" data-lang="en" type="button">ENGLISH</button>
-      <button class="lang-btn" data-lang="ar" type="button">العربية</button>
-    </div>
-  </div>
-</header>
-
+<div class="topbar"><div class="wrap"><span data-i18n="top">🇸🇩 Een plek voor de Sudanese gemeenschap in Nederland</span><span data-i18n="topright">Nieuws • Cultuur • Mensen • Kansen</span></div></div>
+<header><div class="wrap nav" id="nav">
+<a class="brand" href="#home"><span class="brandmark">س</span><span>SUDAN CONNECT<small data-i18n="brand_sub">NEDERLAND</small></span></a>
+<nav>
+<a data-i18n="nav_news" href="#nieuws">Nieuws</a><a data-i18n="nav_community" href="#community">Community</a><a data-i18n="nav_culture" href="#cultuur">Cultuur</a><a data-i18n="nav_events" href="#agenda">Agenda</a><a data-i18n="nav_guide" href="#gids">Praktische gids</a>
+</nav>
+<a class="nav-cta" data-i18n="nav_join" href="#nieuwsbrief">Schrijf je in</a>
+<button aria-label="Menu openen" class="menu" data-i18n-aria="menu_label" aria-expanded="false" onclick="const n=document.getElementById('nav');const opened=n.classList.toggle('open');this.setAttribute('aria-expanded',opened?'true':'false')">☰</button><div aria-label="Choose language" class="language-switch" role="group"><button class="lang-btn active" data-lang="nl" type="button">NEDERLANDS</button><button class="lang-btn" data-lang="en" type="button">ENGLISH</button><button class="lang-btn" data-lang="ar" type="button">العربية</button></div>
+</div></header>
 <main>
-  <section class="hero" id="home">
-    <div class="wrap">
-      <div class="hero-content">
-        <div class="eyebrow" data-i18n="eyebrow">Samen verbonden • Nederland</div>
-        <h1 data-i18n="hero" data-i18n-html="1">Onze gemeenschap.<br/>Onze verhalen.<br/><span style="color:var(--gold)">Onze toekomst.</span></h1>
-        <p data-i18n="intro">Welkom bij Sudan Connect Nederland: hét online ontmoetingspunt voor Sudanese mensen, families en iedereen die zich verbonden voelt met Soedan.</p>
-        <div class="hero-actions">
-          <a class="btn" data-i18n="hero_btn1" href="#community">Ontdek de community</a>
-          <a class="btn-outline" data-i18n="hero_btn2" href="#nieuwsbrief">Ontvang de nieuwsbrief</a>
-        </div>
-        <div class="stats">
-          <div class="stat"><strong data-i18n="stat1">Nieuws</strong><span data-i18n="stat1b">Uit Nederland en Soedan</span></div>
-          <div class="stat"><strong data-i18n="stat2">Community</strong><span data-i18n="stat2b">Verhalen en verbinding</span></div>
-          <div class="stat"><strong data-i18n="stat3">Kansen</strong><span data-i18n="stat3b">Werk, wonen en ondernemen</span></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="nieuws" class="live-news">
-    <div class="wrap">
-      <div class="section-head">
-        <div>
-          <div class="kicker" data-i18n="stay">Blijf op de hoogte</div>
-          <h2 data-i18n="news_title">Nieuws &amp; verhalen</h2>
-          <p data-i18n="news_intro">Actuele berichten over Soedan, de Sudanese gemeenschap in Nederland en humanitaire ontwikkelingen.</p>
-        </div>
-        <button class="news-refresh" id="refreshNews" type="button">
-          <span aria-hidden="true">↻</span> <span data-i18n="refresh_news">Ververs nieuws</span>
-        </button>
-      </div>
-      <div class="news-updated" id="newsUpdated" aria-live="polite" data-i18n="news_loading">Nieuws wordt opgehaald…</div>
-
-      <div class="news-category">
-        <div class="news-category-head">
-          <h3 data-i18n="news_sudan">🇸🇩 Nieuws uit Soedan</h3>
-          <span data-i18n="latest">Laatste berichten</span>
-        </div>
-        <div class="grid" id="newsSudan">
-          <div class="news-placeholder" data-i18n="news_loading">Nieuws wordt opgehaald…</div>
-        </div>
-      </div>
-
-      <div class="news-category">
-        <div class="news-category-head">
-          <h3 data-i18n="news_diaspora">🌍 Sudanese diaspora &amp; Nederland</h3>
-          <span data-i18n="latest">Laatste berichten</span>
-        </div>
-        <div class="grid" id="newsDiaspora">
-          <div class="news-placeholder" data-i18n="news_loading">Nieuws wordt opgehaald…</div>
-        </div>
-      </div>
-
-      <div class="news-category">
-        <div class="news-category-head">
-          <h3 data-i18n="news_humanitarian">🤝 Humanitair &amp; hulpverlening</h3>
-          <span data-i18n="latest">Laatste berichten</span>
-        </div>
-        <div class="grid" id="newsHumanitarian">
-          <div class="news-placeholder" data-i18n="news_loading">Nieuws wordt opgehaald…</div>
-        </div>
-      </div>
-
-      <p class="news-disclaimer" data-i18n="news_disclaimer">Nieuws wordt opgehaald uit externe nieuwsbronnen. De koppen blijven in de oorspronkelijke taal van de uitgever; klik op een bericht om het volledige artikel bij de bron te lezen.</p>
-    </div>
-  </section>
-
-  <section class="feature-band" id="community">
-    <div class="wrap feature-grid">
-      <div aria-label="Samen eten en elkaar ontmoeten" class="feature-photo" role="img"></div>
-      <div class="feature-copy">
-        <div class="kicker" data-i18n="stronger">Samen staan we sterker</div>
-        <h2 data-i18n="feature_h">Een gemeenschap die elkaar vindt en verder helpt.</h2>
-        <p data-i18n="feature_p">Of je nu al jaren in Nederland woont, hier studeert, net bent aangekomen of Sudanese roots hebt: Sudan Connect brengt mensen en initiatieven bij elkaar.</p>
-        <div class="checks">
-          <div class="check" data-i18n="local">Lokale organisaties</div>
-          <div class="check" data-i18n="meet">Ontmoetingen &amp; events</div>
-          <div class="check" data-i18n="business">Ondernemers &amp; winkels</div>
-          <div class="check" data-i18n="jobs">Vacatures &amp; kansen</div>
-        </div>
-        <a class="btn" data-i18n="share" href="#nieuwsbrief">Deel een initiatief</a>
-      </div>
-    </div>
-  </section>
-
-  <section id="cultuur">
-    <div class="wrap">
-      <div class="section-head">
-        <div>
-          <div class="kicker" data-i18n="roots">Trots op onze roots</div>
-          <h2 data-i18n="culture_h">Cultuur, smaak &amp; inspiratie</h2>
-          <p data-i18n="culture_p">Ontdek de rijke cultuur van Soedan en houd tradities levend, ook hier in Nederland.</p>
-        </div>
-      </div>
-      <div class="tiles">
-        <a class="tile" href="#nieuwsbrief"><div class="emoji">🍲</div><h3 data-i18n="kitchen">Sudanese keuken</h3><p data-i18n="kitchen_p">Recepten, restaurants en foodtips.</p></a>
-        <a class="tile" href="#nieuwsbrief"><div class="emoji">🎶</div><h3 data-i18n="music">Muziek &amp; artiesten</h3><p data-i18n="music_p">Nieuwe muziek en culturele verhalen.</p></a>
-        <a class="tile" href="#nieuwsbrief"><div class="emoji">🎉</div><h3 data-i18n="traditions">Tradities &amp; feesten</h3><p data-i18n="traditions_p">Vieringen, gebruiken en bijzondere dagen.</p></a>
-        <a class="tile" href="#nieuwsbrief"><div class="emoji">📸</div><h3 data-i18n="photos">Fotoverhalen</h3><p data-i18n="photos_p">Deel mooie momenten uit de community.</p></a>
-      </div>
-    </div>
-  </section>
-
-  <section class="events" id="agenda">
-    <div class="wrap">
-      <div class="section-head">
-        <div>
-          <div class="kicker" data-i18n="meetup">Ontmoet elkaar</div>
-          <h2 data-i18n="agenda_h">Community agenda</h2>
-          <p data-i18n="agenda_p">Culturele bijeenkomsten, netwerkactiviteiten en evenementen voor Sudanese mensen in Nederland.</p>
-        </div>
-        <a class="link" data-i18n="add_event" href="mailto:sudan-connect@proton.me?subject=Evenement%20aanmelden%20-%20Sudan%20Connect">Evenement aanmelden →</a>
-      </div>
-
-      <div class="event-list">
-        <div class="event"><div class="date"><b>—</b><span data-i18n="date">DATUM</span></div><div><h3 data-i18n="event1">Culturele bijeenkomsten</h3><p data-i18n="event1p">Bekijk binnenkort activiteiten bij jou in de buurt.</p></div></div>
-        <div class="event"><div class="date"><b>—</b><span data-i18n="date">DATUM</span></div><div><h3 data-i18n="event2">Netwerk &amp; ondernemerschap</h3><p data-i18n="event2p">Ontmoet ondernemers en professionals uit de community.</p></div></div>
-        <div class="event"><div class="date"><b>—</b><span data-i18n="date">DATUM</span></div><div><h3 data-i18n="event3">Muziek, eten &amp; cultuur</h3><p data-i18n="event3p">Vier Sudanese cultuur samen met familie en vrienden.</p></div></div>
-        <div class="event"><div class="date"><b>—</b><span data-i18n="date">DATUM</span></div><div><h3 data-i18n="event4">Activiteiten voor jongeren</h3><p data-i18n="event4p">Sport, studie, talent en nieuwe contacten.</p></div></div>
-      </div>
-
-      <div class="event-submit-panel">
-        <div class="event-submit-copy">
-          <div class="event-submit-icon" aria-hidden="true">📅</div>
-          <div>
-            <h3 data-i18n="event_submit_title">Organiseer je een Sudanese bijeenkomst?</h3>
-            <p data-i18n="event_submit_text">Stuur ons de datum, tijd, locatie, beschrijving en eventueel een poster. We beoordelen elke inzending voordat deze op Sudan Connect verschijnt.</p>
-          </div>
-        </div>
-        <div class="event-submit-fields" aria-label="Event information to include">
-          <strong data-i18n="event_fields_intro">Vermeld in je e-mail de volgende gegevens:</strong>
-          <ul>
-            <li data-i18n="event_field_name">Naam evenement</li>
-            <li data-i18n="event_field_date">Datum</li>
-            <li data-i18n="event_field_time">Tijd</li>
-            <li data-i18n="event_field_location">Locatie</li>
-            <li data-i18n="event_field_description">Beschrijving</li>
-            <li data-i18n="event_field_organizer">Organisator</li>
-            <li data-i18n="event_field_link">Website- of ticketlink</li>
-          </ul>
-        </div>
-        <a class="event-submit-button" data-i18n="event_submit_button" href="mailto:sudan-connect@proton.me?subject=Evenement%20aanmelden%20-%20Sudan%20Connect">Meld een evenement aan per e-mail</a>
-        <p class="event-submit-note" data-i18n="event_submit_note">Evenementen worden alleen na goedkeuring geplaatst.</p>
-      </div>
-    </div>
-  </section>
-
-  <section id="gids">
-    <div class="wrap">
-      <div class="section-head">
-        <div>
-          <div class="kicker" data-i18n="handy">Handige informatie</div>
-          <h2 data-i18n="guide_h">Je weg vinden in Nederland</h2>
-          <p data-i18n="guide_p">Praktische informatie en betrouwbare verwijzingen voor wonen, werken, leren en meedoen.</p>
-        </div>
-      </div>
-      <div class="grid">
-        <article class="card"><div class="card-body"><div class="meta" data-i18n="living">Wonen &amp; regelen</div><h3 data-i18n="living_h">Gemeente, DigiD en administratie</h3><p data-i18n="living_p">Lees waar je officiële informatie vindt over inschrijven, DigiD en overheidszaken.</p><a class="read" data-i18n="digid" href="https://www.digid.nl/" rel="noopener" target="_blank">Naar DigiD →</a></div></article>
-        <article class="card"><div class="card-body"><div class="meta" data-i18n="work">Werk &amp; opleiding</div><h3 data-i18n="work_h">Werk zoeken en jezelf ontwikkelen</h3><p data-i18n="work_p">Vind informatie over vacatures, opleidingen en ondersteuning bij het vinden van werk.</p><a class="read" data-i18n="worklink" href="https://www.werk.nl/" rel="noopener" target="_blank">Naar Werk.nl →</a></div></article>
-        <article class="card"><div class="card-body"><div class="meta" data-i18n="language">Taal &amp; meedoen</div><h3 data-i18n="language_h">Nederlands leren en oefenen</h3><p data-i18n="language_p">Ontdek mogelijkheden om Nederlands te leren en actief mee te doen.</p><a class="read" data-i18n="practice" href="https://www.oefenen.nl/" rel="noopener" target="_blank">Naar Oefenen.nl →</a></div></article>
-      </div>
-    </div>
-  </section>
-
-  <section class="newsletter" id="nieuwsbrief">
-    <div class="wrap newsletter-inner">
-      <div>
-        <div class="eyebrow" data-i18n="connected">Blijf verbonden</div>
-        <h2 data-i18n="newsletter_h">Goed nieuws wil je niet missen.</h2>
-        <p data-i18n="newsletter_p">Schrijf je gratis in voor de Sudan Connect nieuwsbrief. Ontvang communitynieuws, evenementen, praktische tips en bijzondere verhalen rechtstreeks in je inbox.</p>
-      </div>
-      <form class="signup" id="signupForm" action="https://formsubmit.co/ajax/sudan-connect@proton.me" method="POST">
-        <input type="hidden" name="_subject" value="Nieuwe inschrijving Sudan Connect"/>
-        <input type="hidden" name="_captcha" value="false"/>
-        <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off"/>
-
-        <label for="nameInput" data-i18n="form_name">Naam</label>
-        <input id="nameInput" name="name" type="text" data-i18n-placeholder="form_name_ph" placeholder="Jouw naam" required/>
-
-        <label for="emailInput" data-i18n="form_email">E-mailadres</label>
-        <input id="emailInput" name="email" type="email" data-i18n-placeholder="form_email_ph" placeholder="naam@voorbeeld.nl" required/>
-
-        <label for="interestSelect" data-i18n="form_interest">Waar ben je het meest in geïnteresseerd?</label>
-        <select id="interestSelect" name="interest">
-          <option value="alles" data-i18n="opt_all">Alles (nieuws, cultuur &amp; agenda)</option>
-          <option value="agenda" data-i18n="opt_events">Evenementen &amp; ontmoetingen</option>
-          <option value="gids" data-i18n="opt_guide">Praktische informatie &amp; werk</option>
-        </select>
-
-        <button class="btn" id="submitBtn" type="submit" data-i18n="form_submit">Inschrijven voor nieuwsbrief</button>
-        <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
-        <div class="fine" data-i18n="form_fine">Je kunt je op elk moment weer uitschrijven.</div>
-      </form>
-    </div>
-  </section>
-</main>
-
-<footer id="contact">
-  <div class="wrap">
-    <div class="footer-grid">
-      <div>
-        <h4 data-i18n="footer_title">SUDAN CONNECT NEDERLAND</h4>
-        <p data-i18n="footer_desc">Samen verbonden in Nederland: nieuws, cultuur, ontmoetingen en praktische informatie voor de Sudanese gemeenschap.</p>
-      </div>
-      <div>
-        <h4 data-i18n="footer_nav">Navigatie</h4>
-        <div class="footer-links">
-          <a data-i18n="nav_news" href="#nieuws">Nieuws</a>
-          <a data-i18n="nav_community" href="#community">Community</a>
-          <a data-i18n="nav_culture" href="#cultuur">Cultuur</a>
-          <a data-i18n="nav_events" href="#agenda">Agenda</a>
-          <a data-i18n="nav_guide" href="#gids">Praktische gids</a>
-        </div>
-      </div>
-      <div>
-        <h4 data-i18n="footer_contact">Contact</h4>
-        <div class="footer-links">
-          <a href="mailto:sudan-connect@proton.me">sudan-connect@proton.me</a>
-          <a data-i18n="add_event_plain" href="#agenda">Evenement aanmelden</a>
-        </div>
-      </div>
-    </div>
-    <div class="copyright">
-      <span data-i18n="copyright">© 2026 Sudan Connect Nederland</span>
-      <span>Nederlands • English • العربية</span>
-    </div>
+<section class="hero" id="home"><div class="wrap"><div class="hero-content">
+<div class="eyebrow" data-i18n="eyebrow">Samen verbonden • Nederland</div>
+<h1 data-i18n="hero" data-i18n-html="1">Onze gemeenschap.<br/>Onze verhalen.<br/><span style="color:var(--gold)">Onze toekomst.</span></h1>
+<p data-i18n="intro">Welkom bij Sudan Connect Nederland: hét online ontmoetingspunt voor Sudanese mensen, families en iedereen die zich verbonden voelt met Soedan.</p>
+<div class="hero-actions"><a class="btn" data-i18n="hero_btn1" href="#community">Ontdek de community</a><a class="btn-outline" data-i18n="hero_btn2" href="#nieuwsbrief">Ontvang de nieuwsbrief</a></div>
+<div class="stats"><div class="stat"><strong data-i18n="stat1">Nieuws</strong><span data-i18n="stat1b">Uit Nederland en Soedan</span></div><div class="stat"><strong data-i18n="stat2">Community</strong><span data-i18n="stat2b">Verhalen en verbinding</span></div><div class="stat"><strong data-i18n="stat3">Kansen</strong><span data-i18n="stat3b">Werk, wonen en ondernemen</span></div></div>
+</div></div></section>
+<section id="nieuws" class="live-news"><div class="wrap">
+<div class="section-head"><div><div class="kicker" data-i18n="stay">Blijf op de hoogte</div><h2 data-i18n="news_title">Nieuws &amp; verhalen</h2><p data-i18n="news_intro">Actuele berichten over Soedan, de Sudanese gemeenschap in Nederland en humanitaire ontwikkelingen.</p></div><button class="news-refresh" id="refreshNews" type="button" onclick="loadAllNews(true)"><span aria-hidden="true">↻</span> <span data-i18n="refresh_news">Ververs nieuws</span></button></div>
+<div class="news-updated" id="newsUpdated" aria-live="polite" data-i18n="news_loading">Nieuws wordt opgehaald…</div>
+<div class="news-category"><div class="news-category-head"><h3 data-i18n="news_sudan">🇸🇩 Nieuws uit Soedan</h3><span data-i18n="latest">Laatste berichten</span></div><div class="grid" id="newsSudan"><div class="news-placeholder" data-i18n="news_loading">Nieuws wordt opgehaald…</div></div></div>
+<div class="news-category"><div class="news-category-head"><h3 data-i18n="news_diaspora">🌍 Sudanese diaspora &amp; Nederland</h3><span data-i18n="latest">Laatste berichten</span></div><div class="grid" id="newsDiaspora"><div class="news-placeholder" data-i18n="news_loading">Nieuws wordt opgehaald…</div></div></div>
+<div class="news-category"><div class="news-category-head"><h3 data-i18n="news_humanitarian">🤝 Humanitair &amp; hulpverlening</h3><span data-i18n="latest">Laatste berichten</span></div><div class="grid" id="newsHumanitarian"><div class="news-placeholder" data-i18n="news_loading">Nieuws wordt opgehaald…</div></div></div>
+<p class="news-disclaimer" data-i18n="news_disclaimer">Nieuws wordt opgehaald uit externe nieuwsbronnen. De koppen blijven in de oorspronkelijke taal van de uitgever; klik op een bericht om het volledige artikel bij de bron te lezen.</p>
+</div></section>
+<section class="feature-band" id="community"><div class="wrap feature-grid">
+<div aria-label="Samen eten en elkaar ontmoeten" class="feature-photo" role="img"></div>
+<div class="feature-copy"><div class="kicker" data-i18n="stronger">Samen staan we sterker</div><h2 data-i18n="feature_h">Een gemeenschap die elkaar vindt en verder helpt.</h2><p data-i18n="feature_p">Of je nu al jaren in Nederland woont, hier studeert, net bent aangekomen of Sudanese roots hebt: Sudan Connect brengt mensen en initiatieven bij elkaar.</p>
+<div class="checks"><div class="check" data-i18n="local">Lokale organisaties</div><div class="check" data-i18n="meet">Ontmoetingen &amp; events</div><div class="check" data-i18n="business">Ondernemers &amp; winkels</div><div class="check" data-i18n="jobs">Vacatures &amp; kansen</div></div>
+<a class="btn" data-i18n="share" href="#contact">Deel een initiatief</a>
+</div>
+</div></section>
+<section id="cultuur"><div class="wrap"><div class="section-head"><div><div class="kicker" data-i18n="roots">Trots op onze roots</div><h2 data-i18n="culture_h">Cultuur, smaak &amp; inspiratie</h2><p data-i18n="culture_p">Ontdek de rijke cultuur van Soedan en houd tradities levend, ook hier in Nederland.</p></div></div>
+<div class="tiles">
+<a class="tile" href="#contact"><div class="emoji">🍲</div><h3 data-i18n="kitchen">Sudanese keuken</h3><p data-i18n="kitchen_p">Recepten, restaurants en foodtips.</p></a>
+<a class="tile" href="#contact"><div class="emoji">🎶</div><h3 data-i18n="music">Muziek &amp; artiesten</h3><p data-i18n="music_p">Nieuwe muziek en culturele verhalen.</p></a>
+<a class="tile" href="#contact"><div class="emoji">🎉</div><h3 data-i18n="traditions">Tradities &amp; feesten</h3><p data-i18n="traditions_p">Vieringen, gebruiken en bijzondere dagen.</p></a>
+<a class="tile" href="#contact"><div class="emoji">📸</div><h3 data-i18n="photos">Fot verhalen</h3><p data-i18n="photos_p">Deel mooie momenten uit de community.</p></a>
+</div>
+</div></section>
+<section class="events" id="agenda"><div class="wrap"><div class="section-head"><div><div class="kicker" data-i18n="meetup">Ontmoet elkaar</div><h2 data-i18n="agenda_h">Community agenda</h2><p data-i18n="agenda_p">Culturele bijeenkomsten, netwerkactiviteiten en evenementen voor Sudanese mensen in Nederland.</p></div><a class="link" data-i18n="add_event" href="mailto:sudan-connect@proton.me?subject=Evenement%20aanmelden%20-%20Sudan%20Connect">Evenement aanmelden →</a></div>
+<div class="event-list">
+<div class="event"><div class="date"><b>—</b><span data-i18n="date">DATUM</span></div><div><h3 data-i18n="event1">Culturele bijeenkomsten</h3><p data-i18n="event1p">Bekijk binnenkort activiteiten bij jou in de buurt.</p></div></div>
+<div class="event"><div class="date"><b>—</b><span data-i18n="date">DATUM</span></div><div><h3 data-i18n="event2">Netwerk &amp; ondernemerschap</h3><p data-i18n="event2p">Ontmoet ondernemers en professionals uit de community.</p></div></div>
+<div class="event"><div class="date"><b>—</b><span data-i18n="date">DATUM</span></div><div><h3 data-i18n="event3">Muziek, eten &amp; cultuur</h3><p data-i18n="event3p">Vier Sudanese cultuur samen met familie en vrienden.</p></div></div>
+<div class="event"><div class="date"><b>—</b><span data-i18n="date">DATUM</span></div><div><h3 data-i18n="event4">Activiteiten voor jongeren</h3><p data-i18n="event4p">Sport, studie, talent en nieuwe contacten.</p></div></div>
+</div>
+<div class="event-submit-panel">
+  <div class="event-submit-copy">
+    <div class="event-submit-icon" aria-hidden="true">📅</div>
+    <div><h3 data-i18n="event_submit_title">Organiseer je een Sudanese bijeenkomst?</h3>
+    <p data-i18n="event_submit_text">Stuur ons de datum, tijd, locatie, beschrijving en eventueel een poster. We beoordelen elke inzending voordat deze op Sudan Connect verschijnt.</p></div>
   </div>
-</footer>
-
+  <div class="event-submit-fields" aria-label="Event information to include">
+    <strong data-i18n="event_fields_intro">Vermeld in je e-mail de volgende gegevens:</strong>
+    <ul>
+      <li data-i18n="event_field_name">Naam evenement</li>
+      <li data-i18n="event_field_date">Datum</li>
+      <li data-i18n="event_field_time">Tijd</li>
+      <li data-i18n="event_field_location">Locatie</li>
+      <li data-i18n="event_field_description">Beschrijving</li>
+      <li data-i18n="event_field_organizer">Organisator</li>
+      <li data-i18n="event_field_link">Website- of ticketlink</li>
+    </ul>
+  </div>
+  <a class="event-submit-button" data-i18n="event_submit_button" href="mailto:sudan-connect@proton.me?subject=Evenement%20aanmelden%20-%20Sudan%20Connect">Meld een evenement aan per e-mail</a>
+  <p class="event-submit-note" data-i18n="event_submit_note">Evenementen worden alleen na goedkeuring geplaatst.</p>
+</div>
+</div></section>
+<section id="gids"><div class="wrap"><div class="section-head"><div><div class="kicker" data-i18n="handy">Handige informatie</div><h2 data-i18n="guide_h">Je weg vinden in Nederland</h2><p data-i18n="guide_p">Praktische informatie en betrouwbare verwijzingen voor wonen, werken, leren en meedoen.</p></div></div>
+<div class="grid">
+<article class="card"><div class="card-body"><div class="meta" data-i18n="living">Wonen &amp; regelen</div><h3 data-i18n="living_h">Gemeente, DigiD en administratie</h3><p data-i18n="living_p">Lees waar je officiële informatie vindt over inschrijven, DigiD en overheidszaken.</p><a class="read" data-i18n="digid" href="https://www.digid.nl/" rel="noopener" target="_blank">Naar DigiD →</a></div></article>
+<article class="card"><div class="card-body"><div class="meta" data-i18n="work">Werk &amp; opleiding</div><h3 data-i18n="work_h">Werk zoeken en jezelf ontwikkelen</h3><p data-i18n="work_p">Vind informatie over vacatures, opleidingen en ondersteuning bij het vinden van werk.</p><a class="read" data-i18n="worklink" href="https://www.werk.nl/" rel="noopener" target="_blank">Naar Werk.nl →</a></div></article>
+<article class="card"><div class="card-body"><div class="meta" data-i18n="language">Taal &amp; meedoen</div><h3 data-i18n="language_h">Nederlands leren en oefenen</h3><p data-i18n="language_p">Ontdek mogelijkheden om Nederlands te leren en actief mee te doen.</p><a class="read" data-i18n="practice" href="https://www.oefenen.nl/" rel="noopener" target="_blank">Naar Oefenen.nl →</a></div></article>
+</div>
+</div></section>
+<section class="newsletter" id="nieuwsbrief"><div class="wrap newsletter-inner">
+<div><div class="eyebrow" data-i18n="connected">Blijf verbonden</div><h2 data-i18n="newsletter_h">Goed nieuws wil je niet missen.</h2><p data-i18n="newsletter_p">Schrijf je gratis in voor de Sudan Connect nieuwsbrief. Ontvang communitynieuws, evenementen, praktische tips en bijzondere verhalen rechtstreeks in je inbox.</p></div>
+<form class="signup" id="signupForm" action="https://formsubmit.co/sudan-connect@proton.me" method="POST">
+<input type="hidden" name="_subject" value="Nieuwe Sudan Connect nieuwsbriefinschrijving"/>
+<input type="hidden" name="_captcha" value="false"/>
+<input type="hidden" name="_template" value="table"/>
+<input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-5000px"/>
+<label data-i18n="first" for="name">Voornaam</label><input data-i18n-placeholder="first_ph" id="name" name="name" placeholder="Je voornaam" required=""/>
+<label data-i18n="email" for="email">E-mailadres</label><input data-i18n-placeholder="email_ph" id="email" name="email" placeholder="naam@voorbeeld.nl" required="" type="email"/>
+<label data-i18n="interest" for="interest">Waarover wil je updates ontvangen?</label><select id="interest" name="interest"><option data-i18n="all">Alle updates</option><option data-i18n="sudan_updates">Nieuws uit Soedan</option><option data-i18n="community_updates">Community &amp; evenementen</option><option data-i18n="work_updates">Werk &amp; kansen</option><option data-i18n="culture_updates">Cultuur &amp; muziek</option></select>
+<label data-i18n="consent" data-i18n-html="1" style="display:flex;gap:9px;align-items:flex-start;font-weight:500"><input name="consent" value="Ja" required="" style="width:auto;margin:3px 0 0" type="checkbox"/> Ik geef toestemming om de nieuwsbrief te ontvangen. Ik kan mij altijd uitschrijven.</label>
+<button class="btn" data-i18n="subscribe" type="submit">Schrijf mij gratis in</button><div class="fine" data-i18n="fine">Je gegevens worden naar sudan-connect@proton.me verzonden en worden gebruikt voor de Sudan Connect nieuwsbrief.</div><div class="notice" data-i18n="thanks" id="notice">Bedankt! Je inschrijving is verzonden naar Sudan Connect.</div>
+</form>
+</div></section>
+<section id="contact" style="padding:48px 0"><div class="wrap" style="text-align:center"><div class="kicker" data-i18n="join">Doe mee</div><h2 data-i18n="contact_h" style="font-size:32px;margin:7px 0">Heb je nieuws, een evenement of een idee?</h2><p data-i18n="contact_p" style="color:var(--muted);max-width:650px;margin:0 auto 20px">We bouwen Sudan Connect samen. Organisaties, ondernemers en communityleden zijn welkom om ideeën en bijdragen aan te melden.</p><a class="btn" data-i18n="contact_btn" href="mailto:sudan-connect@proton.me?subject=Bijdrage%20aan%20Sudan%20Connect">Neem contact op</a></div></section>
+</main>
+<footer><div class="wrap"><div class="footer-grid">
+<div><a class="brand" href="#home" style="color:#fff"><span class="brandmark">س</span><span>SUDAN CONNECT<small style="color:#b9c9bd">NEDERLAND</small></span></a><p data-i18n="footer_p">Een online ontmoetingsplek voor de Sudanese gemeenschap in Nederland. Samen delen we nieuws, cultuur, kansen en verhalen.</p></div>
+<div><h4 data-i18n="discover_f">Ontdek</h4><div class="footer-links"><a data-i18n="footer_news" href="#nieuws">Nieuws</a><a data-i18n="footer_community" href="#community">Community</a><a data-i18n="footer_culture" href="#cultuur">Cultuur</a><a data-i18n="footer_agenda" href="#agenda">Agenda</a></div></div>
+<div><h4 data-i18n="join_f">Doe mee</h4><div class="footer-links"><a data-i18n="footer_newsletter" href="#nieuwsbrief">Nieuwsbrief</a><a data-i18n="footer_event" href="#contact">Evenement aanmelden</a><a data-i18n="footer_collab" href="#contact">Samenwerken</a><a data-i18n="footer_contact" href="#contact">Contact</a></div></div>
+</div><div class="copyright"><span data-i18n="copyright">© 2026 Sudan Connect Nederland · Conceptwebsite</span><span data-i18n="copyright2">Gebouwd voor verbinding en community.</span></div></div></footer>
 <script>
-const translations = {
-  nl: {
-    page_title: "Sudan Connect Nederland | Samen verbonden",
-    top: "🇸🇩 Een plek voor de Sudanese gemeenschap in Nederland",
-    topright: "Nieuws • Cultuur • Mensen • Kansen",
-    brand_sub: "NEDERLAND",
-    nav_news: "Nieuws",
-    nav_community: "Community",
-    nav_culture: "Cultuur",
-    nav_events: "Agenda",
-    nav_guide: "Praktische gids",
-    nav_join: "Schrijf je in",
-    menu_label: "Menu openen",
-    eyebrow: "Samen verbonden • Nederland",
-    hero: 'Onze gemeenschap.<br/>Onze verhalen.<br/><span style="color:var(--gold)">Onze toekomst.</span>',
-    intro: "Welkom bij Sudan Connect Nederland: hét online ontmoetingspunt voor Sudanese mensen, families en iedereen die zich verbonden voelt met Soedan.",
-    hero_btn1: "Ontdek de community",
-    hero_btn2: "Ontvang de nieuwsbrief",
-    stat1: "Nieuws",
-    stat1b: "Uit Nederland en Soedan",
-    stat2: "Community",
-    stat2b: "Verhalen en verbinding",
-    stat3: "Kansen",
-    stat3b: "Werk, wonen en ondernemen",
-    stay: "Blijf op de hoogte",
-    news_title: "Nieuws & verhalen",
-    news_intro: "Actuele berichten over Soedan, de Sudanese gemeenschap in Nederland en humanitaire ontwikkelingen.",
-    refresh_news: "Ververs nieuws",
-    news_loading: "Nieuws wordt opgehaald…",
-    news_sudan: "🇸🇩 Nieuws uit Soedan",
-    news_diaspora: "🌍 Sudanese diaspora & Nederland",
-    news_humanitarian: "🤝 Humanitair & hulpverlening",
-    latest: "Laatste berichten",
-    news_disclaimer: "Nieuws wordt opgehaald uit externe nieuwsbronnen. De koppen blijven in de oorspronkelijke taal van de uitgever; klik op een bericht om het volledige artikel bij de bron te lezen.",
-    stronger: "Samen staan we sterker",
-    feature_h: "Een gemeenschap die elkaar vindt en verder helpt.",
-    feature_p: "Of je nu al jaren in Nederland woont, hier studeert, net bent aangekomen of Sudanese roots hebt: Sudan Connect brengt mensen en initiatieven bij elkaar.",
-    local: "Lokale organisaties",
-    meet: "Ontmoetingen & events",
-    business: "Ondernemers & winkels",
-    jobs: "Vacatures & kansen",
-    share: "Deel een initiatief",
-    roots: "Trots op onze roots",
-    culture_h: "Cultuur, smaak & inspiratie",
-    culture_p: "Ontdek de rijke cultuur van Soedan en houd tradities levend, ook hier in Nederland.",
-    kitchen: "Sudanese keuken",
-    kitchen_p: "Recepten, restaurants en foodtips.",
-    music: "Muziek & artiesten",
-    music_p: "Nieuwe muziek en culturele verhalen.",
-    traditions: "Tradities & feesten",
-    traditions_p: "Vieringen, gebruiken en bijzondere dagen.",
-    photos: "Fotoverhalen",
-    photos_p: "Deel mooie momenten uit de community.",
-    meetup: "Ontmoet elkaar",
-    agenda_h: "Community agenda",
-    agenda_p: "Culturele bijeenkomsten, netwerkactiviteiten en evenementen voor Sudanese mensen in Nederland.",
-    add_event: "Evenement aanmelden →",
-    add_event_plain: "Evenement aanmelden",
-    date: "DATUM",
-    event1: "Culturele bijeenkomsten",
-    event1p: "Bekijk binnenkort activiteiten bij jou in de buurt.",
-    event2: "Netwerk & ondernemerschap",
-    event2p: "Ontmoet ondernemers en professionals uit de community.",
-    event3: "Muziek, eten & cultuur",
-    event3p: "Vier Sudanese cultuur samen met familie en vrienden.",
-    event4: "Activiteiten voor jongeren",
-    event4p: "Sport, studie, talent en nieuwe contacten.",
-    event_submit_title: "Organiseer je een Sudanese bijeenkomst?",
-    event_submit_text: "Stuur ons de datum, tijd, locatie, beschrijving en eventueel een poster. We beoordelen elke inzending voordat deze op Sudan Connect verschijnt.",
-    event_fields_intro: "Vermeld in je e-mail de volgende gegevens:",
-    event_field_name: "Naam evenement",
-    event_field_date: "Datum",
-    event_field_time: "Tijd",
-    event_field_location: "Locatie",
-    event_field_description: "Beschrijving",
-    event_field_organizer: "Organisator",
-    event_field_link: "Website- of ticketlink",
-    event_submit_button: "Meld een evenement aan per e-mail",
-    event_submit_note: "Evenementen worden alleen na goedkeuring geplaatst.",
-    handy: "Handige informatie",
-    guide_h: "Je weg vinden in Nederland",
-    guide_p: "Praktische informatie en betrouwbare verwijzingen voor wonen, werken, leren en meedoen.",
-    living: "Wonen & regelen",
-    living_h: "Gemeente, DigiD en administratie",
-    living_p: "Lees waar je officiële informatie vindt over inschrijven, DigiD en overheidszaken.",
-    digid: "Naar DigiD →",
-    work: "Werk & opleiding",
-    work_h: "Werk zoeken en jezelf ontwikkelen",
-    work_p: "Vind informatie over vacatures, opleidingen en ondersteuning bij het vinden van werk.",
-    worklink: "Naar Werk.nl →",
-    language: "Taal & meedoen",
-    language_h: "Nederlands leren en oefenen",
-    language_p: "Ontdek mogelijkheden om Nederlands te leren en actief mee te doen.",
-    practice: "Naar Oefenen.nl →",
-    connected: "Blijf verbonden",
-    newsletter_h: "Goed nieuws wil je niet missen.",
-    newsletter_p: "Schrijf je gratis in voor de Sudan Connect nieuwsbrief. Ontvang communitynieuws, evenementen, praktische tips en bijzondere verhalen rechtstreeks in je inbox.",
-    form_name: "Naam",
-    form_name_ph: "Jouw naam",
-    form_email: "E-mailadres",
-    form_email_ph: "naam@voorbeeld.nl",
-    form_interest: "Waar ben je het meest in geïnteresseerd?",
-    opt_all: "Alles (nieuws, cultuur & agenda)",
-    opt_events: "Evenementen & ontmoetingen",
-    opt_guide: "Praktische informatie & werk",
-    form_submit: "Inschrijven voor nieuwsbrief",
-    form_fine: "Je kunt je op elk moment weer uitschrijven.",
-    footer_title: "SUDAN CONNECT NEDERLAND",
-    footer_desc: "Samen verbonden in Nederland: nieuws, cultuur, ontmoetingen en praktische informatie voor de Sudanese gemeenschap.",
-    footer_nav: "Navigatie",
-    footer_contact: "Contact",
-    copyright: "© 2026 Sudan Connect Nederland"
-  },
+const translations = {"nl": {"top": "🇸🇩 Een plek voor de Sudanese gemeenschap in Nederland", "topright": "Nieuws • Cultuur • Mensen • Kansen", "nav_news": "Nieuws", "nav_community": "Community", "nav_culture": "Cultuur", "nav_events": "Agenda", "nav_guide": "Praktische gids", "nav_join": "Schrijf je in", "eyebrow": "Samen verbonden • Nederland", "hero": "Onze gemeenschap.<br>Onze verhalen.<br><span style='color:var(--gold)'>Onze toekomst.</span>", "intro": "Welkom bij Sudan Connect Nederland: hét online ontmoetingspunt voor Sudanese mensen, families en iedereen die zich verbonden voelt met Soedan.", "hero_btn1": "Ontdek de community", "hero_btn2": "Ontvang de nieuwsbrief", "stat1": "Nieuws", "stat1b": "Uit Nederland en Soedan", "stat2": "Community", "stat2b": "Verhalen en verbinding", "stat3": "Kansen", "stat3b": "Werk, wonen en ondernemen", "stay": "Blijf op de hoogte", "news_title": "Nieuws & verhalen", "news_intro": "Een plek voor relevante ontwikkelingen, inspirerende verhalen en nieuws uit de gemeenschap.", "updates": "Ontvang updates →", "tag_news": "Nieuws", "news_meta": "Soedan & actualiteit", "news_h": "Nieuws uit Soedan: ontwikkelingen en achtergronden", "news_p": "Volg belangrijke gebeurtenissen en lees context bij het nieuws uit verschillende regio's van Soedan.", "soon": "Binnenkort meer →", "tag_community": "Community", "netherlands": "Nederland", "community_h": "Sudanese verhalen in Nederland", "community_p": "Maak kennis met mensen, initiatieven en organisaties die onze gemeenschap sterker maken.", "discover": "Ontdek de community →", "tag_culture": "Cultuur", "food": "Eten & traditie", "food_h": "De smaken en tradities van de Sudanese keuken", "food_p": "Recepten, herinneringen en tradities die generaties met elkaar verbinden.", "culture_link": "Ontdek cultuur →", "stronger": "Samen staan we sterker", "feature_h": "Een gemeenschap die elkaar vindt en verder helpt.", "feature_p": "Of je nu al jaren in Nederland woont, hier studeert, net bent aangekomen of Sudanese roots hebt: Sudan Connect brengt mensen en initiatieven bij elkaar.", "local": "Lokale organisaties", "meet": "Ontmoetingen & events", "business": "Ondernemers & winkels", "jobs": "Vacatures & kansen", "share": "Deel een initiatief", "roots": "Trots op onze roots", "culture_h": "Cultuur, smaak & inspiratie", "culture_p": "Ontdek de rijke cultuur van Soedan en houd tradities levend, ook hier in Nederland.", "kitchen": "Sudanese keuken", "kitchen_p": "Recepten, restaurants en foodtips.", "music": "Muziek & artiesten", "music_p": "Nieuwe muziek en culturele verhalen.", "traditions": "Tradities & feesten", "traditions_p": "Vieringen, gebruiken en bijzondere dagen.", "photos": "Fot verhalen", "photos_p": "Deel mooie momenten uit de community.", "meetup": "Ontmoet elkaar", "agenda_h": "Community agenda", "agenda_p": "Culturele bijeenkomsten, netwerkactiviteiten en evenementen voor Sudanese mensen in Nederland.", "add_event": "Evenement aanmelden →", "event1": "Culturele bijeenkomsten", "event1p": "Bekijk binnenkort activiteiten bij jou in de buurt.", "event2": "Netwerk & ondernemerschap", "event2p": "Ontmoet ondernemers en professionals uit de community.", "event3": "Muziek, eten & cultuur", "event3p": "Vier Sudanese cultuur samen met familie en vrienden.", "event4": "Activiteiten voor jongeren", "event4p": "Sport, studie, talent en nieuwe contacten.", "date": "DATUM", "handy": "Handige informatie", "guide_h": "Je weg vinden in Nederland", "guide_p": "Praktische informatie en betrouwbare verwijzingen voor wonen, werken, leren en meedoen.", "living": "Wonen & regelen", "living_h": "Gemeente, DigiD en administratie", "living_p": "Lees waar je officiële informatie vindt over inschrijven, DigiD en overheidszaken.", "digid": "Naar DigiD →", "work": "Werk & opleiding", "work_h": "Werk zoeken en jezelf ontwikkelen", "work_p": "Vind informatie over vacatures, opleidingen en ondersteuning bij het vinden van werk.", "worklink": "Naar Werk.nl →", "language": "Taal & meedoen", "language_h": "Nederlands leren en oefenen", "language_p": "Ontdek mogelijkheden om Nederlands te leren en actief mee te doen.", "practice": "Naar Oefenen.nl →", "connected": "Blijf verbonden", "newsletter_h": "Goed nieuws wil je niet missen.", "newsletter_p": "Schrijf je gratis in voor de Sudan Connect nieuwsbrief. Ontvang communitynieuws, evenementen, praktische tips en bijzondere verhalen rechtstreeks in je inbox.", "first": "Voornaam", "first_ph": "Je voornaam", "email": "E-mailadres", "email_ph": "naam@voorbeeld.nl", "interest": "Waarover wil je updates ontvangen?", "all": "Alle updates", "sudan_updates": "Nieuws uit Soedan", "community_updates": "Community & evenementen", "work_updates": "Werk & kansen", "culture_updates": "Cultuur & muziek", "consent": "Ik geef toestemming om de nieuwsbrief te ontvangen. Ik kan mij altijd uitschrijven.", "subscribe": "Schrijf mij gratis in", "fine": "Je gegevens worden naar sudan-connect@proton.me verzonden en worden gebruikt voor de Sudan Connect nieuwsbrief.", "thanks": "Bedankt! Je inschrijving is verzonden naar Sudan Connect.", "join": "Doe mee", "contact_h": "Heb je nieuws, een evenement of een idee?", "contact_p": "We bouwen Sudan Connect samen. Organisaties, ondernemers en communityleden zijn welkom om ideeën en bijdragen aan te melden.", "contact_btn": "Neem contact op", "footer_p": "Een online ontmoetingsplek voor de Sudanese gemeenschap in Nederland. Samen delen we nieuws, cultuur, kansen en verhalen.", "discover_f": "Ontdek", "join_f": "Doe mee", "copyright": "© 2026 Sudan Connect Nederland · Conceptwebsite", "copyright2": "Gebouwd voor verbinding en community.", "menu_label": "Menu openen", "brand_sub": "NEDERLAND", "footer_news": "Nieuws", "footer_community": "Community", "footer_culture": "Cultuur", "footer_agenda": "Agenda", "footer_newsletter": "Nieuwsbrief", "footer_event": "Evenement aanmelden", "footer_collab": "Samenwerken", "footer_contact": "Contact"}, "en": {"top": "🇸🇩 A place for the Sudanese community in the Netherlands", "topright": "News • Culture • People • Opportunities", "nav_news": "News", "nav_community": "Community", "nav_culture": "Culture", "nav_events": "Events", "nav_guide": "Practical guide", "nav_join": "Subscribe", "eyebrow": "Connected together • The Netherlands", "hero": "Our community.<br>Our stories.<br><span style='color:var(--gold)'>Our future.</span>", "intro": "Welcome to Sudan Connect Netherlands: an online meeting place for Sudanese people, families and everyone who feels connected to Sudan.", "hero_btn1": "Explore the community", "hero_btn2": "Get the newsletter", "stat1": "News", "stat1b": "From the Netherlands and Sudan", "stat2": "Community", "stat2b": "Stories and connection", "stat3": "Opportunities", "stat3b": "Work, living and business", "stay": "Stay informed", "news_title": "News & stories", "news_intro": "A place for relevant developments, inspiring stories and news from the community.", "updates": "Get updates →", "tag_news": "News", "news_meta": "Sudan & current affairs", "news_h": "News from Sudan: developments and background", "news_p": "Follow important events and get context on news from different regions of Sudan.", "soon": "More coming soon →", "tag_community": "Community", "netherlands": "The Netherlands", "community_h": "Sudanese stories in the Netherlands", "community_p": "Meet people, initiatives and organisations making our community stronger.", "discover": "Explore the community →", "tag_culture": "Culture", "food": "Food & tradition", "food_h": "The flavours and traditions of Sudanese cuisine", "food_p": "Recipes, memories and traditions that connect generations.", "culture_link": "Explore culture →", "stronger": "Stronger together", "feature_h": "A community that connects people and helps them move forward.", "feature_p": "Whether you have lived in the Netherlands for years, study here, have just arrived or have Sudanese roots, Sudan Connect brings people and initiatives together.", "local": "Local organisations", "meet": "Meet-ups & events", "business": "Entrepreneurs & shops", "jobs": "Jobs & opportunities", "share": "Share an initiative", "roots": "Proud of our roots", "culture_h": "Culture, flavour & inspiration", "culture_p": "Discover Sudan's rich culture and keep traditions alive here in the Netherlands.", "kitchen": "Sudanese cuisine", "kitchen_p": "Recipes, restaurants and food tips.", "music": "Music & artists", "music_p": "New music and cultural stories.", "traditions": "Traditions & celebrations", "traditions_p": "Celebrations, customs and special days.", "photos": "Photo stories", "photos_p": "Share special moments from the community.", "meetup": "Meet one another", "agenda_h": "Community calendar", "agenda_p": "Cultural gatherings, networking and events for Sudanese people in the Netherlands.", "add_event": "Submit an event →", "event1": "Cultural gatherings", "event1p": "Discover activities near you soon.", "event2": "Networking & entrepreneurship", "event2p": "Meet entrepreneurs and professionals from the community.", "event3": "Music, food & culture", "event3p": "Celebrate Sudanese culture with family and friends.", "event4": "Activities for young people", "event4p": "Sports, education, talent and new connections.", "date": "DATE", "handy": "Useful information", "guide_h": "Finding your way in the Netherlands", "guide_p": "Practical information and reliable resources for living, working, learning and taking part.", "living": "Living & administration", "living_h": "Municipality, DigiD and paperwork", "living_p": "Find official information about registration, DigiD and government services.", "digid": "Visit DigiD →", "work": "Work & education", "work_h": "Find work and develop your skills", "work_p": "Find information about jobs, training and support with finding work.", "worklink": "Visit Werk.nl →", "language": "Language & participation", "language_h": "Learn and practise Dutch", "language_p": "Discover ways to learn Dutch and take part in society.", "practice": "Visit Oefenen.nl →", "connected": "Stay connected", "newsletter_h": "Don't miss a good update.", "newsletter_p": "Subscribe free to the Sudan Connect newsletter. Get community news, events, practical tips and inspiring stories in your inbox.", "first": "First name", "first_ph": "Your first name", "email": "Email address", "email_ph": "name@example.com", "interest": "What updates would you like?", "all": "All updates", "sudan_updates": "News from Sudan", "community_updates": "Community & events", "work_updates": "Work & opportunities", "culture_updates": "Culture & music", "consent": "I agree to receive the newsletter. I can unsubscribe at any time.", "subscribe": "Subscribe for free", "fine": "Your details are sent to sudan-connect@proton.me for the Sudan Connect newsletter.", "thanks": "Thank you! Your subscription has been sent to Sudan Connect.", "join": "Get involved", "contact_h": "Have news, an event or an idea to share?", "contact_p": "We are building Sudan Connect together. Organisations, entrepreneurs and community members are welcome to contribute.", "contact_btn": "Contact us", "footer_p": "An online meeting place for the Sudanese community in the Netherlands. Sharing news, culture, opportunities and stories.", "discover_f": "Explore", "join_f": "Get involved", "copyright": "© 2026 Sudan Connect Netherlands · Demo website", "copyright2": "Built to connect the community.", "menu_label": "Open menu", "brand_sub": "NETHERLANDS", "footer_news": "News", "footer_community": "Community", "footer_culture": "Culture", "footer_agenda": "Events", "footer_newsletter": "Newsletter", "footer_event": "Submit an event", "footer_collab": "Work with us", "footer_contact": "Contact"}, "ar": {"top": "🇸🇩 مساحة تجمع الجالية السودانية في هولندا", "topright": "أخبار • ثقافة • ناس • فرص", "nav_news": "الأخبار", "nav_community": "الجالية", "nav_culture": "الثقافة", "nav_events": "الفعاليات", "nav_guide": "دليل الحياة", "nav_join": "اشترك", "eyebrow": "كلنا مع بعض • هولندا", "hero": "جاليتنا.<br>حكاوينا.<br><span style='color:var(--gold)'>مستقبلنا.</span>", "intro": "مرحب بيكم في سودان كونكت هولندا، المنصة البتجمع السودانيين وأسرهم وكل الزول المرتبط بالسودان في هولندا.", "hero_btn1": "اتعرّف على الجالية", "hero_btn2": "اشترك في النشرة البريدية", "stat1": "أخبار", "stat1b": "من هولندا والسودان", "stat2": "الجالية", "stat2b": "حكايات وتواصل", "stat3": "فرص", "stat3b": "شغل وسكن ومشاريع", "stay": "خليك متابع", "news_title": "الأخبار والحكايات", "news_intro": "مساحة للأخبار المهمة والحكايات الملهمة وأخبار الجالية السودانية.", "updates": "تابع الجديد ←", "tag_news": "أخبار", "news_meta": "السودان والأحداث", "news_h": "أخبار السودان: آخر التطورات والخلفيات", "news_p": "تابع الأحداث المهمة واقرأ معلومات تساعدك تفهم الأخبار من مختلف مناطق السودان.", "soon": "قريباً المزيد ←", "tag_community": "الجالية", "netherlands": "هولندا", "community_h": "حكايات السودانيين في هولندا", "community_p": "اتعرّف على الناس والمبادرات والمنظمات البتخلي جاليتنا أقوى.", "discover": "اكتشف الجالية ←", "tag_culture": "ثقافة", "food": "الأكل والتراث", "food_h": "نكهات وتقاليد المطبخ السوداني", "food_p": "وصفات وذكريات وعادات بتجمع الأجيال مع بعض.", "culture_link": "اكتشف ثقافتنا ←", "stronger": "قوتنا في لمّتنا", "feature_h": "جالية بتتواصل وبتساعد بعض.", "feature_p": "سواء ليك سنين في هولندا، أو بتدرس هنا، أو وصلت جديد، أو عندك جذور سودانية، سودان كونكت بتجمع الناس والمبادرات.", "local": "منظمات وروابط محلية", "meet": "لقاءات وفعاليات", "business": "أصحاب أعمال ومحلات", "jobs": "وظائف وفرص", "share": "شاركنا بمبادرتك", "roots": "فخورين بجذورنا", "culture_h": "ثقافة وطعم وإلهام", "culture_p": "اكتشف ثقافة السودان الغنية وخلي تقاليدنا حية هنا في هولندا.", "kitchen": "المطبخ السوداني", "kitchen_p": "وصفات ومطاعم وأماكن للأكل السوداني.", "music": "الموسيقى والفنانين", "music_p": "أغاني جديدة وحكايات فنية.", "traditions": "العادات والمناسبات", "traditions_p": "أعياد واحتفالات وعادات سودانية.", "photos": "صور وحكايات", "photos_p": "شارك لحظات جميلة من الجالية.", "meetup": "نتلاقى ونتواصل", "agenda_h": "أجندة الجالية", "agenda_p": "لقاءات ثقافية وفعاليات وفرص للتعارف للسودانيين في هولندا.", "add_event": "أضف فعالية ←", "event1": "لقاءات ثقافية", "event1p": "قريباً حتلقى هنا فعاليات قريبة منك.", "event2": "تعارف وريادة أعمال", "event2p": "اتعرّف على أصحاب المشاريع والمهنيين من الجالية.", "event3": "موسيقى وأكل وثقافة", "event3p": "احتفلوا بالثقافة السودانية مع الأهل والأصحاب.", "event4": "أنشطة للشباب", "event4p": "رياضة ودراسة ومواهب وعلاقات جديدة.", "date": "التاريخ", "handy": "معلومات بتفيدك", "guide_h": "دليلك للحياة في هولندا", "guide_p": "معلومات عملية وروابط موثوقة للسكن والشغل والدراسة والمشاركة في المجتمع.", "living": "السكن والإجراءات", "living_h": "البلدية وDigiD والأوراق الرسمية", "living_p": "اعرف وين تلقى المعلومات الرسمية للتسجيل وDigiD والخدمات الحكومية.", "digid": "موقع DigiD ←", "work": "الشغل والتعليم", "work_h": "فتّش عن شغل وطوّر مهاراتك", "work_p": "معلومات عن الوظائف والدورات والمساعدة في البحث عن عمل.", "worklink": "موقع Werk.nl ←", "language": "اللغة والمشاركة", "language_h": "اتعلم الهولندية ومارسها", "language_p": "اكتشف طرق لتعلم اللغة الهولندية والمشاركة في المجتمع.", "practice": "موقع Oefenen.nl ←", "connected": "خليك على تواصل", "newsletter_h": "ما يفوتك الجديد.", "newsletter_p": "اشترك مجاناً في نشرة سودان كونكت. حتصلك أخبار الجالية والفعاليات والنصائح والحكايات الجميلة في بريدك.", "first": "الاسم الأول", "first_ph": "اكتب اسمك", "email": "البريد الإلكتروني", "email_ph": "name@example.com", "interest": "شنو الأخبار البتفضل توصلك؟", "all": "كل التحديثات", "sudan_updates": "أخبار السودان", "community_updates": "الجالية والفعاليات", "work_updates": "الشغل والفرص", "culture_updates": "الثقافة والموسيقى", "consent": "موافق تستلم النشرة البريدية، وممكن تلغي الاشتراك في أي وقت.", "subscribe": "اشترك مجاناً", "fine": "بياناتك حتتبعث إلى sudan-connect@proton.me عشان نشرة سودان كونكت.", "thanks": "شكراً ليك! اشتراكك اتبعت لسودان كونكت.", "join": "شارك معانا", "contact_h": "عندك خبر أو فعالية أو فكرة؟", "contact_p": "سودان كونكت بنبنيها مع بعض. مرحب بالمنظمات وأصحاب الأعمال وكل أفراد الجالية للمشاركة بأفكارهم ومساهماتهم.", "contact_btn": "اتواصل معانا", "footer_p": "مساحة إلكترونية بتجمع الجالية السودانية في هولندا. مع بعض بنشارك الأخبار والثقافة والفرص والحكايات.", "discover_f": "تصفّح", "join_f": "شارك معانا", "copyright": "© 2026 سودان كونكت هولندا · موقع تجريبي", "copyright2": "منصة للتواصل ولمّة الجالية.", "menu_label": "افتح القائمة", "brand_sub": "هولندا", "footer_news": "الأخبار", "footer_community": "الجالية", "footer_culture": "الثقافة", "footer_agenda": "الفعاليات", "footer_newsletter": "النشرة البريدية", "footer_event": "أضف فعالية", "footer_collab": "تعاون معانا", "footer_contact": "اتصل بينا"}};
+Object.assign(translations.nl,{news_intro:"Actuele berichten over Soedan, de Sudanese gemeenschap in Nederland en humanitaire ontwikkelingen.",refresh_news:"Ververs nieuws",news_loading:"Nieuws wordt opgehaald…",news_sudan:"🇸🇩 Nieuws uit Soedan",news_diaspora:"🌍 Sudanese diaspora & Nederland",news_humanitarian:"🤝 Humanitair & hulpverlening",latest:"Laatste berichten",news_disclaimer:"Nieuws wordt opgehaald uit externe nieuwsbronnen. De koppen blijven in de oorspronkelijke taal van de uitgever; klik op een bericht om het volledige artikel bij de bron te lezen.",news_empty:"Er zijn momenteel geen berichten beschikbaar.",news_error:"De nieuwsfeed kon niet worden geladen. Probeer het straks opnieuw."});
+Object.assign(translations.en,{news_intro:"Live updates about Sudan, the Sudanese community in the Netherlands and humanitarian developments.",refresh_news:"Refresh news",news_loading:"Loading news…",news_sudan:"🇸🇩 News from Sudan",news_diaspora:"🌍 Sudanese diaspora & the Netherlands",news_humanitarian:"🤝 Humanitarian & relief",latest:"Latest stories",news_disclaimer:"News is retrieved from external publishers. Headlines remain in the publisher’s original language; open a story to read the full article at its source.",news_empty:"No stories are available right now.",news_error:"The news feed could not be loaded. Please try again later."});
+Object.assign(translations.ar,{news_intro:"أخبار متجددة عن السودان والجالية السودانية في هولندا والتطورات الإنسانية.",refresh_news:"حدّث الأخبار",news_loading:"جاري تحميل الأخبار…",news_sudan:"🇸🇩 أخبار السودان",news_diaspora:"🌍 الجالية السودانية وهولندا",news_humanitarian:"🤝 العمل الإنساني والإغاثة",latest:"آخر الأخبار",news_disclaimer:"الأخبار من مصادر خارجية. العناوين بتظهر بلغة الناشر الأصلية؛ اضغط على الخبر عشان تقرأ المقال كامل في موقع المصدر.",news_empty:"ما في أخبار متاحة حالياً.",news_error:"ما قدرنا نحمّل الأخبار. جرّب تاني بعد شوية."});
 
-  en: {
-    page_title: "Sudan Connect Netherlands | Connected Together",
-    top: "🇸🇩 A home for the Sudanese community in the Netherlands",
-    topright: "News • Culture • People • Opportunities",
-    brand_sub: "NETHERLANDS",
-    nav_news: "News",
-    nav_community: "Community",
-    nav_culture: "Culture",
-    nav_events: "Events",
-    nav_guide: "Practical Guide",
-    nav_join: "Subscribe",
-    menu_label: "Open menu",
-    eyebrow: "Connected Together • Netherlands",
-    hero: 'Our community.<br/>Our stories.<br/><span style="color:var(--gold)">Our future.</span>',
-    intro: "Welcome to Sudan Connect Netherlands: the online meeting place for Sudanese people, families, and everyone who feels connected to Sudan.",
-    hero_btn1: "Explore the community",
-    hero_btn2: "Get the newsletter",
-    stat1: "News",
-    stat1b: "From the Netherlands & Sudan",
-    stat2: "Community",
-    stat2b: "Stories and connection",
-    stat3: "Opportunities",
-    stat3b: "Work, housing & business",
-    stay: "Stay informed",
-    news_title: "News & stories",
-    news_intro: "Latest updates about Sudan, the Sudanese community in the Netherlands, and humanitarian developments.",
-    refresh_news: "Refresh news",
-    news_loading: "Loading news…",
-    news_sudan: "🇸🇩 News from Sudan",
-    news_diaspora: "🌍 Sudanese diaspora & Netherlands",
-    news_humanitarian: "🤝 Humanitarian & relief",
-    latest: "Latest updates",
-    news_disclaimer: "News is aggregated from external sources. Headlines remain in the publisher's original language; click an item to read the full article at the source.",
-    stronger: "Stronger together",
-    feature_h: "A community that connects and supports one another.",
-    feature_p: "Whether you have lived in the Netherlands for years, study here, recently arrived, or have Sudanese roots: Sudan Connect brings people and initiatives together.",
-    local: "Local organizations",
-    meet: "Meetups & events",
-    business: "Entrepreneurs & shops",
-    jobs: "Jobs & opportunities",
-    share: "Share an initiative",
-    roots: "Proud of our roots",
-    culture_h: "Culture, taste & inspiration",
-    culture_p: "Discover the rich culture of Sudan and keep traditions alive right here in the Netherlands.",
-    kitchen: "Sudanese cuisine",
-    kitchen_p: "Recipes, restaurants, and food tips.",
-    music: "Music & artists",
-    music_p: "New music and cultural stories.",
-    traditions: "Traditions & celebrations",
-    traditions_p: "Festivals, customs, and special occasions.",
-    photos: "Photo stories",
-    photos_p: "Share memorable moments from the community.",
-    meetup: "Meet each other",
-    agenda_h: "Community calendar",
-    agenda_p: "Cultural gatherings, networking activities, and events for Sudanese people in the Netherlands.",
-    add_event: "Submit an event →",
-    add_event_plain: "Submit an event",
-    date: "DATE",
-    event1: "Cultural gatherings",
-    event1p: "Discover upcoming activities in your area soon.",
-    event2: "Networking & entrepreneurship",
-    event2p: "Meet entrepreneurs and professionals from the community.",
-    event3: "Music, food & culture",
-    event3p: "Celebrate Sudanese culture with family and friends.",
-    event4: "Youth activities",
-    event4p: "Sports, study, talent, and new connections.",
-    event_submit_title: "Organizing a Sudanese gathering?",
-    event_submit_text: "Send us the date, time, location, description, and optionally a poster. We review every submission before publishing it on Sudan Connect.",
-    event_fields_intro: "Please include the following details in your email:",
-    event_field_name: "Event name",
-    event_field_date: "Date",
-    event_field_time: "Time",
-    event_field_location: "Location",
-    event_field_description: "Description",
-    event_field_organizer: "Organizer",
-    event_field_link: "Website or ticket link",
-    event_submit_button: "Submit an event by email",
-    event_submit_note: "Events are published only after review and approval.",
-    handy: "Useful information",
-    guide_h: "Finding your way in the Netherlands",
-    guide_p: "Practical information and reliable links for housing, work, learning, and participation.",
-    living: "Housing & registration",
-    living_h: "Municipality, DigiD & administration",
-    living_p: "Find official information about registration, DigiD, and government services.",
-    digid: "Go to DigiD →",
-    work: "Work & education",
-    work_h: "Finding work and developing skills",
-    work_p: "Explore job vacancies, courses, and support in finding employment.",
-    worklink: "Go to Werk.nl →",
-    language: "Language & integration",
-    language_h: "Learn and practice Dutch",
-    language_p: "Discover opportunities to learn Dutch and actively participate.",
-    practice: "Go to Oefenen.nl →",
-    connected: "Stay connected",
-    newsletter_h: "Don't miss out on good news.",
-    newsletter_p: "Subscribe to the Sudan Connect newsletter for free. Receive community news, events, practical tips, and inspiring stories straight in your inbox.",
-    form_name: "Name",
-    form_name_ph: "Your name",
-    form_email: "Email address",
-    form_email_ph: "name@example.com",
-    form_interest: "What are you most interested in?",
-    opt_all: "Everything (news, culture & events)",
-    opt_events: "Events & meetups",
-    opt_guide: "Practical guide & jobs",
-    form_submit: "Subscribe to newsletter",
-    form_fine: "You can unsubscribe at any time.",
-    footer_title: "SUDAN CONNECT NETHERLANDS",
-    footer_desc: "Connected together in the Netherlands: news, culture, gatherings, and practical information for the Sudanese community.",
-    footer_nav: "Navigation",
-    footer_contact: "Contact",
-    copyright: "© 2026 Sudan Connect Netherlands"
-  },
 
-  ar: {
-    page_title: "سودان كونكت هولندا | معاً متواصلون",
-    top: "🇸🇩 مساحة تجمع الجالية السودانية في هولندا",
-    topright: "أخبار • ثقافة • مجتمع • فرص",
-    brand_sub: "هولندا",
-    nav_news: "الأخبار",
-    nav_community: "المجتمع",
-    nav_culture: "الثقافة",
-    nav_events: "الفعاليات",
-    nav_guide: "الدليل العملي",
-    nav_join: "اشترك الآن",
-    menu_label: "فتح القائمة",
-    eyebrow: "معاً متواصلون • هولندا",
-    hero: 'مجتمعنا.<br/>قصصنا.<br/><span style="color:var(--gold)">مستقبلنا.</span>',
-    intro: "مرحباً بكم في سودان كونكت هولندا: نقطة الالتقاء الرقمية للسودانيين والعائلات وكل من يشعر بالارتباط بالسودان.",
-    hero_btn1: "استكشف المجتمع",
-    hero_btn2: "اشترك في النشرة البريدية",
-    stat1: "أخبار",
-    stat1b: "من هولندا والسودان",
-    stat2: "مجتمع",
-    stat2b: "قصص وتواصل",
-    stat3: "فرص",
-    stat3b: "العمل والسكن وريادة الأعمال",
-    stay: "ابقَ على اطلاع",
-    news_title: "الأخبار والقصص",
-    news_intro: "آخر المستجدات حول السودان، والجالية السودانية في هولندا، والتطورات الإنسانية.",
-    refresh_news: "تحديث الأخبار",
-    news_loading: "جارٍ تحميل الأخبار…",
-    news_sudan: "🇸🇩 أخبار السودان",
-    news_diaspora: "🌍 الجالية السودانية وهولندا",
-    news_humanitarian: "🤝 الشؤون الإنسانية والإغاثة",
-    latest: "أحدث الأخبار",
-    news_disclaimer: "يتم جلب الأخبار من مصادر خارجية. تبقى العناوين بلغة الناشر الأصلية؛ انقر على الخبر لقراءة المقال كاملاً في المصدر.",
-    stronger: "معاً نحن أقوى",
-    feature_h: "مجتمع يلتقي ويدعم بعضه البعض.",
-    feature_p: "سواء كنت تعيش في هولندا منذ سنوات، أو تدرس هنا، أو وصلت حديثاً، أو لديك جذور سودانية: سودان كونكت يجمع الناس والمبادرات معاً.",
-    local: "منظمات محلية",
-    meet: "لقاءات وفعاليات",
-    business: "رواد أعمال ومتاجر",
-    jobs: "وظائف وفرص",
-    share: "شارك مبادرة",
-    roots: "فخورون بجذورنا",
-    culture_h: "الثقافة والمذاق والإلهام",
-    culture_p: "اكتشف ثقافة السودان الغنية وحافظ على التقاليد حية هنا في هولندا.",
-    kitchen: "المطبخ السوداني",
-    kitchen_p: "وصفات ومطاعم ونصائح للأكل.",
-    music: "الموسيقى والفنانون",
-    music_p: "موسيقى جديدة وقصص ثقافية.",
-    traditions: "التقاليد والأعياد",
-    traditions_p: "الاحتفالات والعادات والمناسبات الخاصة.",
-    photos: "قصص مصورة",
-    photos_p: "شارك أجمل اللحظات من المجتمع.",
-    meetup: "نلتقي معاً",
-    agenda_h: "أجندة المجتمع",
-    agenda_p: "لقاءات ثقافية وأنشطة تواصل وفعاليات للسودانيين في هولندا.",
-    add_event: "أضف فعالية ←",
-    add_event_plain: "أضف فعالية",
-    date: "التاريخ",
-    event1: "لقاءات ثقافية",
-    event1p: "تعرّف قريباً على الأنشطة القريبة من منطقتك.",
-    event2: "التواصل وريادة الأعمال",
-    event2p: "التقِ برواد الأعمال والمهنيين من أبناء الجالية.",
-    event3: "موسيقى وطعام وثقافة",
-    event3p: "احتفل بالثقافة السودانية مع العائلة والأصدقاء.",
-    event4: "أنشطة للشباب",
-    event4p: "الرياضة والدراسة والمواهب وتكوين صداقات جديدة.",
-    event_submit_title: "هل تنظّم فعالية أو لقاءً سودانياً؟",
-    event_submit_text: "أرسل لنا التاريخ والوقت والمكان والوصف وملصق الفعالية إن وُجد. نقوم بمراجعة كل طلب قبل نشره على سودان كونكت.",
-    event_fields_intro: "يرجى ذكر المعلومات التالية في رسالتك:",
-    event_field_name: "اسم الفعالية",
-    event_field_date: "التاريخ",
-    event_field_time: "الوقت",
-    event_field_location: "المكان",
-    event_field_description: "الوصف",
-    event_field_organizer: "الجهة المنظمة",
-    event_field_link: "رابط الموقع أو التذاكر",
-    event_submit_button: "أرسل تفاصيل الفعالية عبر البريد الإلكتروني",
-    event_submit_note: "تُنشر الفعاليات بعد المراجعة والموافقة فقط.",
-    handy: "معلومات مفيدة",
-    guide_h: "طريقك في هولندا",
-    guide_p: "معلومات عملية وروابط موثوقة للسكن والعمل والتعلم والمشاركة.",
-    living: "السكن والمعاملات",
-    living_h: "البلدية و DigiD والإجراءات الرسمية",
-    living_p: "اعرف أين تجد المعلومات الرسمية حول التسجيل و DigiD والمعاملات الحكومية.",
-    digid: "الذهاب إلى DigiD ←",
-    work: "العمل والدراسة",
-    work_h: "البحث عن عمل وتطوير المهارات",
-    work_p: "اعثر على معلومات حول الوظائف والدورات التدريبية والدعم المهني.",
-    worklink: "الذهاب إلى Werk.nl ←",
-    language: "اللغة والاندماج",
-    language_h: "تعلم اللغة الهولندية وممارستها",
-    language_p: "اكتشف فرص تعلم اللغة الهولندية والمشاركة الفعالة في المجتمع.",
-    practice: "الذهاب إلى Oefenen.nl ←",
-    connected: "ابقَ على تواصل",
-    newsletter_h: "لا تفوّت الأخبار السارة.",
-    newsletter_p: "اشترك مجاناً في نشرة سودان كونكت البريدية. احصل على أخبار الجالية والفعاليات والنصائح العملية مباشرة في بريدك.",
-    form_name: "الاسم",
-    form_name_ph: "اسمك الكامل",
-    form_email: "البريد الإلكتروني",
-    form_email_ph: "name@example.com",
-    form_interest: "ما أكثر ما يهمك؟",
-    opt_all: "الكل (الأخبار والثقافة والفعاليات)",
-    opt_events: "الفعاليات واللقاءات",
-    opt_guide: "الدليل العملي والوظائف",
-    form_submit: "اشترك في النشرة البريدية",
-    form_fine: "يمكنك إلغاء الاشتراك في أي وقت.",
-    footer_title: "سودان كونكت هولندا",
-    footer_desc: "معاً متواصلون في هولندا: أخبار وثقافة ولقاءات ومعلومات عملية للجالية السودانية.",
-    footer_nav: "التنقل",
-    footer_contact: "تواصل معنا",
-    copyright: "© 2026 سودان كونكت هولندا"
-  }
-};
+// Event submission copy and email template in all three site languages.
+Object.assign(translations.nl,{event_submit_title:"Organiseer je een Sudanese bijeenkomst?",event_submit_text:"Stuur ons de datum, tijd, locatie, beschrijving en eventueel een poster. We beoordelen elke inzending voordat deze op Sudan Connect verschijnt.",event_submit_button:"Meld een evenement aan per e-mail",event_submit_note:"Evenementen worden alleen na goedkeuring geplaatst."});
+Object.assign(translations.en,{event_submit_title:"Are you organising a Sudanese community event?",event_submit_text:"Send us the date, time, location, description and, if available, a poster. We review every submission before publishing it on Sudan Connect.",event_submit_button:"Submit an event by email",event_submit_note:"Events are published only after approval."});
+Object.assign(translations.ar,{event_submit_title:"هل بتنظّم فعالية للجالية السودانية؟",event_submit_text:"أرسل لينا تاريخ الفعالية ووقتها ومكانها ووصف مختصر عنها، ومعاها بوستر أو صورة لو متوفرة. بنراجع كل طلب قبل نشر الفعالية في سودان كونكت.",event_submit_button:"أرسل الفعالية عبر البريد الإلكتروني",event_submit_note:"بننشر الفعاليات بعد المراجعة والموافقة فقط."});
 
-function setLanguage(lang) {
-  const dict = translations[lang] || translations.nl;
-  document.documentElement.lang = lang;
-  document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
-  document.title = dict.page_title;
+Object.assign(translations.nl,{event_fields_intro:"Vermeld in je e-mail de volgende gegevens:",event_field_name:"Naam evenement",event_field_date:"Datum",event_field_time:"Tijd",event_field_location:"Locatie",event_field_description:"Beschrijving",event_field_organizer:"Organisator",event_field_link:"Website- of ticketlink"});
+Object.assign(translations.en,{event_fields_intro:"Please include the following details in your email:",event_field_name:"Event name",event_field_date:"Date",event_field_time:"Time",event_field_location:"Location",event_field_description:"Description",event_field_organizer:"Organizer",event_field_link:"Website or ticket link"});
+Object.assign(translations.ar,{event_fields_intro:"يرجى تضمين المعلومات التالية في رسالتك:",event_field_name:"اسم الفعالية",event_field_date:"التاريخ",event_field_time:"الوقت",event_field_location:"المكان",event_field_description:"وصف الفعالية",event_field_organizer:"اسم المنظّم أو الجهة المنظّمة",event_field_link:"رابط الموقع أو التذاكر"});
 
-  document.querySelectorAll("[data-i18n]").forEach(el => {
-    const key = el.getAttribute("data-i18n");
-    if (!dict[key]) return;
-    if (el.getAttribute("data-i18n-html") === "1") {
-      el.innerHTML = dict[key];
-    } else {
-      el.textContent = dict[key];
-    }
-  });
-
-  document.querySelectorAll("[data-i18n-placeholder]").forEach(el => {
-    const key = el.getAttribute("data-i18n-placeholder");
-    if (dict[key]) el.setAttribute("placeholder", dict[key]);
-  });
-
-  document.querySelectorAll("[data-i18n-aria]").forEach(el => {
-    const key = el.getAttribute("data-i18n-aria");
-    if (dict[key]) el.setAttribute("aria-label", dict[key]);
-  });
-
-  document.querySelectorAll(".lang-btn").forEach(btn => {
-    btn.classList.toggle("active", btn.dataset.lang === lang);
-  });
-
-  try {
-    localStorage.setItem("sc_lang", lang);
-  } catch (e) {}
+function updateEventEmail(lang){
+  const templates={
+    nl:{subject:"Evenement aanmelden - Sudan Connect",body:"Naam evenement:\nDatum:\nTijd:\nLocatie:\nBeschrijving:\nOrganisator:\nLink of tickets:\n\nIk voeg eventueel een poster of afbeelding toe."},
+    en:{subject:"Submit an event - Sudan Connect",body:"Event name:\nDate:\nTime:\nLocation:\nDescription:\nOrganizer:\nWebsite or ticket link:\n\nI will attach a poster or image if available."},
+    ar:{subject:"إرسال فعالية - سودان كونكت",body:"اسم الفعالية:\nالتاريخ:\nالوقت:\nالمكان:\nوصف الفعالية:\nاسم المنظّم أو الجهة المنظّمة:\nرابط الموقع أو التذاكر:\n\nسأرفق بوستر أو صورة للفعالية إذا كانت متوفرة."}
+  };
+  const t=templates[lang]||templates.nl;
+  const href=`mailto:sudan-connect@proton.me?subject=${encodeURIComponent(t.subject)}&body=${encodeURIComponent(t.body)}`;
+  document.querySelectorAll('#agenda a[href^="mailto:"]').forEach(a=>a.href=href);
 }
 
-// Mobiel menu openen/sluiten + automatisch sluiten bij klik op link
-const nav = document.getElementById("nav");
-const menuBtn = document.getElementById("menuBtn");
-const mobileMenu = document.getElementById("mobileMenu");
-
-menuBtn.addEventListener("click", () => {
-  const opened = nav.classList.toggle("open");
-  menuBtn.setAttribute("aria-expanded", opened ? "true" : "false");
-});
-
-mobileMenu.querySelectorAll("a").forEach(link => {
-  link.addEventListener("click", () => {
-    nav.classList.remove("open");
-    menuBtn.setAttribute("aria-expanded", "false");
-  });
-});
-
-// Taalknoppen koppelen
-document.querySelectorAll(".lang-btn").forEach(btn => {
-  btn.addEventListener("click", () => setLanguage(btn.dataset.lang));
-});
-
-// Onthoud gekozen taal bij herladen
-const savedLang = (() => {
-  try { return localStorage.getItem("sc_lang"); } catch (e) { return null; }
-})();
-setLanguage(savedLang || "nl");
-
-// Nieuwsbrief AJAX-verzending naar FormSubmit
-const signupForm = document.getElementById("signupForm");
-const formStatus = document.getElementById("formStatus");
-const submitBtn = document.getElementById("submitBtn");
-
-const statusMessages = {
-  nl: {
-    sending: "Bezig met verzenden…",
-    success: "Bedankt! Je inschrijving is verzonden.",
-    error: "Verzenden mislukt. Controleer of de pagina online staat (http/https) of mail naar sudan-connect@proton.me."
-  },
-  en: {
-    sending: "Sending…",
-    success: "Thank you! Your subscription has been sent.",
-    error: "Submission failed. Please make sure the page is hosted online (http/https) or email sudan-connect@proton.me."
-  },
-  ar: {
-    sending: "جارٍ الإرسال…",
-    success: "شكراً لك! تم إرسال اشتراكك بنجاح.",
-    error: "تعذر الإرسال. تأكد من فتح الموقع عبر رابط إنترنت أو راسلنا عبر sudan-connect@proton.me."
-  }
-};
-
-signupForm.addEventListener("submit", async (e) => {
-  e.preventDefault();
-  const lang = document.documentElement.lang || "nl";
-  const msg = statusMessages[lang] || statusMessages.nl;
-
-  submitBtn.disabled = true;
-  formStatus.style.display = "block";
-  formStatus.style.background = "#edf4ee";
-  formStatus.style.color = "#164b38";
-  formStatus.textContent = msg.sending;
-
-  try {
-    const response = await fetch("https://formsubmit.co/ajax/sudan-connect@proton.me", {
-      method: "POST",
-      headers: { "Accept": "application/json" },
-      body: new FormData(signupForm)
-    });
-
-    if (response.ok) {
-      formStatus.style.background = "#edf4ee";
-      formStatus.style.color = "#164b38";
-      formStatus.textContent = msg.success;
-      signupForm.reset();
-    } else {
-      throw new Error("Server error");
+function setLanguage(lang){
+  const dict = translations[lang] || translations.nl;
+  document.documentElement.lang = lang;
+  document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+  document.title = lang === 'ar' ? 'سودان كونكت هولندا | مع بعض' : (lang === 'en' ? 'Sudan Connect Netherlands | Connected together' : 'Sudan Connect Nederland | Samen verbonden');
+  document.querySelectorAll('[data-i18n]').forEach(el=>{
+    const value = dict[el.dataset.i18n];
+    if(value !== undefined){
+      if(el.hasAttribute('data-i18n-html')) el.innerHTML = value;
+      else el.textContent = value;
     }
-  } catch (err) {
-    formStatus.style.background = "#fef3f2";
-    formStatus.style.color = "#b42318";
-    formStatus.textContent = msg.error;
-  } finally {
-    submitBtn.disabled = false;
+  });
+  document.querySelectorAll('[data-i18n-placeholder]').forEach(el=>{
+    const value = dict[el.dataset.i18nPlaceholder];
+    if(value !== undefined) el.placeholder = value;
+  });
+  document.querySelectorAll('[data-i18n-aria]').forEach(el=>{
+    const value = dict[el.dataset.i18nAria];
+    if(value !== undefined) el.setAttribute('aria-label', value);
+  });
+  document.querySelectorAll('.lang-btn').forEach(btn=>{
+    const active = btn.dataset.lang === lang;
+    btn.classList.toggle('active', active);
+    btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+  });
+  updateEventEmail(lang);
+  localStorage.setItem('sudanConnectLanguage', lang);
+}
+document.querySelectorAll('.lang-btn').forEach(btn=>btn.addEventListener('click',()=>setLanguage(btn.dataset.lang)));
+setLanguage(localStorage.getItem('sudanConnectLanguage') || 'nl');
+// Live RSS news: feeds are converted to JSON by rss2json so GitHub Pages can display them.
+const NEWS_FEEDS = {
+  sudan: 'https://news.google.com/rss/search?q=Sudan+when:7d&hl=en-US&gl=US&ceid=US:en',
+  diaspora: 'https://news.google.com/rss/search?q=(Sudanese+OR+Sudan)+AND+(Netherlands+OR+Dutch+OR+diaspora)&hl=en&gl=NL&ceid=NL:en',
+  humanitarian: 'https://news.google.com/rss/search?q=Sudan+(humanitarian+OR+aid+OR+displacement+OR+refugees)&hl=en&gl=US&ceid=US:en'
+};
+function newsText(key){const lang=document.documentElement.lang||'nl';return (translations[lang]&&translations[lang][key])||translations.nl[key]||'';}
+function safeDate(value){const d=new Date(value);if(Number.isNaN(d.getTime()))return '';return new Intl.DateTimeFormat(document.documentElement.lang==='ar'?'ar':(document.documentElement.lang==='en'?'en-GB':'nl-NL'),{dateStyle:'medium'}).format(d);}
+function renderNews(targetId,items){
+  const target=document.getElementById(targetId);target.replaceChildren();
+  if(!items.length){const empty=document.createElement('div');empty.className='news-placeholder';empty.textContent=newsText('news_empty');target.appendChild(empty);return;}
+  items.slice(0,3).forEach(item=>{
+    const article=document.createElement('article');article.className='news-card';
+    const source=document.createElement('div');source.className='news-source';source.textContent=(item.author||item.feedTitle||item.source||'News source').trim();
+    const heading=document.createElement('h4');heading.textContent=item.title||'News update';
+    const date=document.createElement('div');date.className='news-date';date.textContent=safeDate(item.pubDate||item.published||item.date);
+    const link=document.createElement('a');link.href=item.link||item.url||'#';link.target='_blank';link.rel='noopener noreferrer';link.textContent=document.documentElement.lang==='ar'?'اقرأ الخبر ←':(document.documentElement.lang==='en'?'Read article →':'Lees het artikel →');
+    article.append(source,heading,date,link);target.appendChild(article);
+  });
+}
+function parseRssXml(xmlText){
+  const xml=new DOMParser().parseFromString(xmlText,'text/xml');
+  if(xml.querySelector('parsererror'))throw new Error('Invalid RSS XML');
+  return Array.from(xml.querySelectorAll('item')).map(item=>({
+    title:item.querySelector('title')?.textContent?.trim()||'',
+    link:item.querySelector('link')?.textContent?.trim()||'',
+    pubDate:item.querySelector('pubDate')?.textContent?.trim()||'',
+    author:item.querySelector('source')?.textContent?.trim()||item.querySelector('author')?.textContent?.trim()||''
+  })).filter(item=>item.title&&item.link);
+}
+async function fetchWithTimeout(url,ms=12000){
+  const controller=new AbortController();const timer=setTimeout(()=>controller.abort(),ms);
+  try{return await fetch(url,{signal:controller.signal,cache:'no-store'});}finally{clearTimeout(timer);}
+}
+async function fetchNewsFeed(feedUrl){
+  // Try RSS-to-JSON first; if unavailable or rate-limited, parse the original RSS via public proxies.
+  const encoded=encodeURIComponent(feedUrl);
+  try{
+    const response=await fetchWithTimeout('https://api.rss2json.com/v1/api.json?rss_url='+encoded);
+    if(response.ok){
+      const data=await response.json();
+      if(data.status==='ok'&&Array.isArray(data.items))return data.items.map(item=>({...item,feedTitle:data.feed&&data.feed.title?data.feed.title:''}));
+    }
+  }catch(e){/* continue with fallback */}
+  const proxyUrls=[
+    'https://api.allorigins.win/raw?url='+encoded,
+    'https://corsproxy.io/?url='+encoded
+  ];
+  let lastError;
+  for(const proxyUrl of proxyUrls){
+    try{
+      const response=await fetchWithTimeout(proxyUrl);
+      if(!response.ok)throw new Error('RSS proxy returned '+response.status);
+      const items=parseRssXml(await response.text());
+      if(items.length)return items;
+      throw new Error('RSS feed contained no items');
+    }catch(error){lastError=error;}
   }
-});
-</script>
+  throw lastError||new Error('All RSS services failed');
+}
+async function loadAllNews(manual=false){
+  const status=document.getElementById('newsUpdated');if(!status)return;
+  if(manual)status.textContent=newsText('news_loading');
+  const targets=[['newsSudan',NEWS_FEEDS.sudan],['newsDiaspora',NEWS_FEEDS.diaspora],['newsHumanitarian',NEWS_FEEDS.humanitarian]];
+  const results=await Promise.allSettled(targets.map(async ([id,url])=>({id,items:await fetchNewsFeed(url)})));
+  let successes=0;
+  results.forEach((result,index)=>{
+    const id=targets[index][0];
+    if(result.status==='fulfilled'){renderNews(id,result.value.items);successes++;}
+    else{const target=document.getElementById(id);target.replaceChildren();const err=document.createElement('div');err.className='news-error';err.textContent=newsText('news_error');target.appendChild(err);}
+  });
+  if(successes){status.textContent=(document.documentElement.lang==='ar'?'آخر تحديث: ':document.documentElement.lang==='nl'?'Laatst bijgewerkt: ':'Last updated: ')+safeDate(new Date().toISOString());}
+  else{status.textContent=newsText('news_error');}
+}
+loadAllNews();
+setInterval(()=>loadAllNews(),20*60*1000);
 
-</body>
-</html>
+// Newsletter form uses FormSubmit's standard HTML POST (no AJAX),
+// so the browser follows the provider's response instead of waiting indefinitely.
+
+document.querySelectorAll('nav a').forEach(a=>a.addEventListener('click',()=>document.getElementById('nav').classList.remove('open')));
+setLanguage(localStorage.getItem('sudanConnectLanguage') || 'nl');
+</script>
+</body></html>
